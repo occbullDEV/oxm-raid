@@ -42,7 +42,8 @@ try {
  const click=name=>screen.locator('.click').filter({hasText:new RegExp(/^(Start vote|In bags)$/.test(name)?name:'^'+name+'$','i')}).first().click()
  try {
    await tab('Loot').click()
-   const row=(name,n=0)=>screen.locator('.click').filter({hasText:name}).nth(n).click()
+   // At the left end: a toast can lie over the middle, and it stays while the pointer is on it.
+   const row=(name,n=0)=>screen.locator('.click').filter({hasText:name}).nth(n).click({position:{x:16,y:12}})
    await run('loot')
 
    await tab('Loot').click()

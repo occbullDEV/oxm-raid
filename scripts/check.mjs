@@ -84,7 +84,7 @@ function place(file){
 // The one line that says what went wrong, with file and line where there is one.
 function headline(output){
   const lines=output.split(/\r?\n/).filter(l=>!l.startsWith('PASS'))
-  const line=lines.find(l=>/^\s*(Uncaught )?\w*Error( \[\w+\])?: /.test(l))||lines.find(l=>/\.lua:\d+: /.test(l))
+  const line=lines.find(l=>/^\s*(Uncaught )?\w*Error( \[\w+\])?: |^(locator|page|browserType|browser)\.\w+: /.test(l))||lines.find(l=>/\.lua:\d+: /.test(l))
   if(!line)return {text:lines.filter(l=>l.trim()).at(-1)?.slice(0,300)||'It stopped without a message'}
   const lua=[...line.matchAll(/([\w./\\-]+\.lua):(\d+): /g)].at(-1)
   if(lua){
@@ -130,7 +130,8 @@ if(names.length)for(const file of ['companion/build.mjs','lab/build.mjs']){
 }
 const queue=[...names,...(texts?['locale quick']:[])],failed=[]
 const cores=os.availableParallelism()
-const jobs=Number(values.jobs)||Math.min(chrome?6:8,Math.max(Math.min(cores,3),Math.ceil(cores/2)))
+// A browser keeps two cores busy by itself, and slow clicks run into the time limits.
+const jobs=Number(values.jobs)||(chrome?Math.min(6,Math.ceil(cores/2)):Math.min(8,Math.max(Math.min(cores,3),Math.ceil(cores/2))))
 await Promise.all(Array.from({length:jobs},async()=>{
   while(queue.length){
     const name=queue.shift()
