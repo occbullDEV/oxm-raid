@@ -855,9 +855,9 @@ function show.site(p,v)
     S.group(p,"site",L["Connection"],ownScope)
     S.row(p,{key="siteState",title=good and (s.account and s.account~="" and L("Connected as {1}",s.account) or L["Connected"]) or s.state=="expired" and L["The data is too old"]
         or s.state=="invalid" and L["The data cannot be read"] or L["Not connected"],
-        help=good and L["Your raids come from the OXM Sync app"] or L["Start the OXM Sync app on this computer, then type /reload"],
+        help=good and L["Your raids come from the OXM Sync app"] or s.state=="none" and L["The OXM Sync app is coming Soon™"] or L["Start the OXM Sync app on this computer, then type /reload"],
         value=good and ink(c.mint,L("{1} {1|raid|raids}",s.raids)) or ink(c.amber,L["No raids"]),valueWidth=110,
-        tip=L["Get OXM Sync at oxm.gg/addon. It brings raids into the game and takes loot back."]})
+        tip=L["OXM Sync is coming Soon™. It will bring raids into the game and take loot back. Until then, use Import and History."]})
     S.row(p,{key="siteRead",title=L["Last data from oxm.gg"],help=L["Read when you log in or type /reload"],value=s.age and ago(s.age) or ink(c.dim,L["Never"])})
     S.row(p,{key="siteSaved",title=L["Last upload to oxm.gg"],help=L["The game saves when you log out or type /reload"],
         value=s.uploadedAt and s.uploadedAt>0 and ago(math.max(0,GetServerTime()-s.uploadedAt)) or ink(c.dim,L["Never"])})
