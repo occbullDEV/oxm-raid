@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/occbullDEV/oxm-raid/security/advisories/new
+    about: A code or message that crashes or tricks the addon, or a private vote that leaks. Please report it here, not in a public issue.

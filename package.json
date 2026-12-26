@@ -1,0 +1,25 @@
+{
+  "name": "oxm-raid",
+  "version": "0.7.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "studio": "node scripts/studio.mjs",
+    "test": "node scripts/check.mjs",
+    "test:quick": "node scripts/check.mjs --quick",
+    "test:browser": "node scripts/check.mjs --browser",
+    "package": "node scripts/package.mjs",
+    "link-addon": "node scripts/link-addon.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "dxt-js": "^0.0.3",
+    "playwright-core": "^1.55.0",
+    "pngjs": "7.0.0",
+    "sharp": "^0.35.6",
+    "wasmoon-lua5.1": "1.18.13"
+  }
+}

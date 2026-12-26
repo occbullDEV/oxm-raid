@@ -1,0 +1,43 @@
+-- The game's own icons, by file ID. Both game versions have all of them.
+local _,A=...
+A.classArt={
+    DRUID=625999,
+    HUNTER=626000,
+    MAGE=626001,
+    PALADIN=626003,
+    PRIEST=626004,
+    ROGUE=626005,
+    SHAMAN=626006,
+    WARLOCK=626007,
+    WARRIOR=626008,
+}
+A.specs={
+    ["DRUID-balance"]=136096, -- spell_nature_starfall
+    ["DRUID-feralbear"]=132276, -- ability_racial_bearform
+    ["DRUID-feralcat"]=132115, -- ability_druid_catform
+    ["DRUID-restoration"]=136041, -- spell_nature_healingtouch
+    ["HUNTER-beastmastery"]=132164, -- ability_hunter_beasttaming
+    ["HUNTER-marksmanship"]=132222, -- ability_marksmanship
+    ["HUNTER-survival"]=132215, -- ability_hunter_swiftstrike
+    ["MAGE-arcane"]=135932, -- spell_holy_magicalsentry
+    ["MAGE-fire"]=135810, -- spell_fire_firebolt02
+    ["MAGE-frost"]=135846, -- spell_frost_frostbolt02
+    ["PALADIN-holy"]=135920, -- spell_holy_holybolt
+    ["PALADIN-protection"]=135893, -- spell_holy_devotionaura
+    ["PALADIN-retribution"]=135873, -- spell_holy_auraoflight
+    ["PRIEST-discipline"]=135987, -- spell_holy_wordfortitude
+    ["PRIEST-holy"]=237542, -- spell_holy_guardianspirit
+    ["PRIEST-shadow"]=136207, -- spell_shadow_shadowwordpain
+    ["ROGUE-assassination"]=132292, -- ability_rogue_eviscerate
+    ["ROGUE-combat"]=132090, -- ability_backstab
+    ["ROGUE-subtlety"]=132320, -- ability_stealth
+    ["SHAMAN-elemental"]=136048, -- spell_nature_lightning
+    ["SHAMAN-enhancement"]=136051, -- spell_nature_lightningshield
+    ["SHAMAN-restoration"]=136052, -- spell_nature_magicimmunity
+    ["WARLOCK-affliction"]=136145, -- spell_shadow_deathcoil
+    ["WARLOCK-demonology"]=136172, -- spell_shadow_metamorphosis
+    ["WARLOCK-destruction"]=136186, -- spell_shadow_rainoffire
+    ["WARRIOR-arms"]=132355, -- ability_warrior_savageblow
+    ["WARRIOR-fury"]=132347, -- ability_warrior_innerrage
+    ["WARRIOR-protection"]=132341, -- ability_warrior_defensivestance
+}

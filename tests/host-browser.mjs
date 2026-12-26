@@ -1,0 +1,145 @@
+// Optional smoke test of the packaged single-file Studio using local Chromium.
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:process.argv[2],headless:true})
+try {
+  const page=await browser.newPage({viewport:{width:1276,height:733}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(String(e)))
+  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
+  await page.route(/^https?:/,route=>route.abort())
+  page.setDefaultTimeout(15000)
+  await page.goto(new URL('../OXM-Raid-Lab.html',import.meta.url).href)
+  const screen=page.locator('#screen')
+  const visible=text=>screen.getByText(text,{exact:true}).first().waitFor()
+  const click=text=>screen.getByText(text,{exact:true}).first().click()
+  const run=key=>page.locator('[data-run="'+key+'"]').click()
+  const screenshot=async name=>{
+    if(process.argv[3])await screen.screenshot({path:process.argv[3]+name+'.png'})
+  }
+  const seats=page.locator('#seats button')
+  const tab=name=>screen.locator('.navLink[aria-label="'+name+'"]').click()
+  const row=s=>screen.locator('.click').filter({hasText:s}).first().click()
+  try {
+   for(const [profile,leader,raider,master] of [
+     ['16001','Mira Vale','Mira Stone','Kato Dawn'],
+     ['20506','Mira','Kato','Moon'],
+     ['bandalar','Bram','Briar','Ash'],
+     ['raid40','Mira Vale','Mira Stone','Kato Dawn']
+   ]){
+     if(profile!=='16001')await page.selectOption('#build',profile)
+     const menu=page.locator('#conditions summary')
+     const swap=async()=>{
+       await menu.click()
+       await run('masterSwap')
+     }
+     await seats.first().getByText(leader,{exact:true}).waitFor()
+     await page.waitForTimeout(1400)
+     await swap()
+     await visible('Master looter')
+     assert.equal(await page.locator('#reloadPeer').isDisabled(),true)
+     if(profile==='bandalar'){
+       await seats.first().click()
+       await tab('Plan')
+       await click('Send to raid')
+       await click('Confirm')
+       await visible('3 / 3 synced')
+       await seats.nth(1).click()
+       await tab('Plan')
+       await visible('YOU')
+       await seats.nth(2).click()
+       await tab('Loot')
+     }
+     await page.locator('#practice').click()
+     await page.selectOption('#cbtest',{label:'Raid sync · Original'})
+     assert((await page.locator('#cbdirections').textContent()).startsWith('As '+leader+','))
+     await page.locator('#cbfill').click()
+     assert.equal(await page.locator('#cbresult').textContent(),'Switch to '+leader+' first.')
+     await page.selectOption('#cbtest',{label:'Council preassignment'})
+     assert((await page.locator('#cbdirections').textContent()).startsWith('As '+master+','))
+     await page.locator('#cbfill').click()
+     await click('Check code')
+     await click('Use it')
+     await run('loot')
+     await tab('Loot')
+     await screenshot('swapped-'+profile)
+     await swap()
+     assert.match(await page.locator('#activity').innerText(),/close loot/i)
+     await menu.click()
+     // A new master looter may only start once the old one confirmed the voting rules.
+     await page.locator('#log').filter({hasText:'rulesok'}).waitFor({state:'attached'})
+     await row('Start vote')
+     await seats.nth(1).click()
+     await tab('Loot')
+     if(profile==='16001'){
+       await visible('MS')
+       await menu.click()
+       await page.locator('#reloadPeer').click()
+       await page.locator('#reloadConfirm').click()
+       await page.locator('#log').filter({hasText:raider+' reloaded.'}).waitFor({state:'attached'})
+     }
+     await screen.locator('.click').filter({hasText:/^MS$/}).click()
+     await seats.nth(2).click()
+     await screen.locator('.click').filter({hasText:raider}).filter({hasText:'MS'}).first().waitFor()
+     await row(raider)
+     await click(/^Award( to .+)?$/)
+     await click('Main spec')
+     await click('Confirm')
+     await row('Check it')
+     await click('Confirm')
+     await run('close')
+     await tab('History')
+     await screenshot('history-'+profile)
+     assert.match(await screen.innerText(),new RegExp('Brutality Blade\\s+'+raider+'\\s+Main spec\\s+'))
+     if(profile==='16001'){
+       await run('sample')
+       await run('loot')
+       await tab('Loot')
+       await row('Start vote')
+       await click('Assign later')
+       await click('Confirm')
+       await run('close')
+       await row('In bags')
+       await row(raider)
+       await click(/^Award( to .+)?$/)
+       await click('Main spec')
+       await click('Confirm')
+       await click('Trades')
+       await page.locator('#wrong').check()
+       await run('trade')
+       await row('Wrong partner')
+       await screenshot('wrong')
+       assert((await screen.innerText()).includes('Traded to '+leader+'. Expected '+raider+'.'))
+       assert.match(await screen.innerText(),/Check in game. No award saved\./)
+       await click('Back')
+       await tab('History')
+       await visible('1 award')
+     }
+     if(profile==='20506'){
+       await run('loot')
+       await tab('Loot')
+       await row('Start vote')
+       await row(raider)
+       await click(/^Award( to .+)?$/)
+       await click('Main spec')
+       await menu.click()
+       await page.locator('#misdirect').check()
+       await menu.click()
+       await click('Confirm')
+       await row(/Problem/)
+       assert((await screen.innerText()).includes('Loot chat named '+leader))
+       assert.equal(await screen.locator('.click').filter({hasText:/^Confirm$/}).count(),0)
+       await click('Cancel this award')
+       await click('Confirm')
+       await run('close')
+       await tab('History')
+       await visible('1 award')
+     }
+     await page.waitForTimeout(1200)
+     await swap()
+     await visible('Master looter')
+     assert.deepEqual(errors,[])
+     console.log('PASS',profile,'swapped master, test codes, council, delivery and return')
+   }
+  }catch(e){console.log((await screen.innerText()).slice(-900),(await page.locator('#activity').innerText()).slice(0,200),(await page.locator('#log').textContent()).slice(0,350),errors);throw e}
+} finally {await browser.close()}

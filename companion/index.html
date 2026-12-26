@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="practice-save" content="">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loot companion · OXM.GG</title>
+<style>
+@font-face{font-family:Manrope;src:url(data:font/ttf;base64,@FONT@)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--amber:#ffb454;--ink:#f2f3f5;--dim:#b1b8c2;--line:#34383e;--well:#16181b;--green:#73d8a1}
+body{margin:0;background:#111316;color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:#191c20}
+main,.top{max-width:1112px;padding:0 28px;margin:auto}
+.top,.row,.controls,.end,.export,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top{height:64px;gap:18px}
+.brand{font-size:21px;letter-spacing:-.7px;font-weight:bold}
+.brand span,.accent{color:var(--amber)}
+.top .sub{padding-left:18px;border-left:1px solid #494f58}
+.sub,small,summary,p,.status{color:var(--dim)}
+small,.sub,.status,summary{font-size:13px}
+small{display:block;font-weight:500}
+.end,.status{margin-left:auto}
+.status{display:flex;align-items:center;gap:8px}
+.status:before{content:'';border-radius:50%;background:var(--green);height:7px;width:7px}
+h1{font-size:30px;letter-spacing:-.75px;line-height:1.2;margin:0 0 7px}
+p{margin:0;font-size:14px}
+.row{margin:32px 0 22px}
+button,input,select{font:inherit;font-size:14px;border:1px solid #454951;background:#272b31;color:var(--ink);border-radius:6px;padding:0 14px;min-height:38px}
+input,select{background:var(--well);padding:0 9px}
+button,summary,select,input{cursor:pointer}
+button:hover:enabled{background:#363b44}
+button:disabled{opacity:.48;cursor:default}
+.primary{color:#211708;background:var(--amber);border-color:transparent;font-weight:bold}
+.primary:hover:enabled{background:#ffd098}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.controls{background:#202328;border:1px solid var(--line);padding:16px 18px;gap:16px;border-radius:9px;align-items:end}
+.controls label,.source{display:grid;gap:5px;font-size:13px;color:var(--dim)}
+.source{margin-right:auto;align-self:center;gap:2px}
+.source b{font-size:15px;color:var(--ink)}
+#splitPanel{flex:1 0 100%;min-width:0;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+#splitPanel label{min-width:0;max-width:100%}
+#split{min-width:0;width:100%}
+#splitPanel div{flex:1 1 270px;min-width:0}
+#tag{font:13px/1.5 monospace;overflow-wrap:anywhere;user-select:all}
+#splitInfo:empty{display:none}
+.switch{display:flex;gap:9px;align-items:center;min-height:38px;border:0;background:none;padding:0 6px}
+.switch:before{content:'';width:34px;height:19px;border-radius:12px;background:radial-gradient(circle at 10px,#ebedf0 6px,transparent 7px),#585d66}
+.switch[aria-checked=true]:before{background:radial-gradient(circle at 24px,#241708 6px,transparent 7px),var(--amber)}
+[hidden]{display:none!important}
+#message{font-size:14px;margin:12px 0;min-height:23px;color:var(--amber)}
+.board{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#1c1f23}
+.line{gap:20px;padding:0 18px;border-bottom:1px solid var(--line)}
+.line button{background:none;border:none;padding:14px 0;border-radius:0;border-bottom:2px solid transparent;color:var(--dim)}
+.line button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+.line button:hover:enabled{background:none;color:white}
+.scroll{overflow:auto;max-height:47vh}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}
+th,td{padding:12px}
+th{position:sticky;top:0;background:var(--well);font-size:12px;letter-spacing:.03em;color:var(--dim);font-weight:500;z-index:1}
+td{border-bottom:1px solid #303439}
+td:first-child,th:first-child{padding-left:19px;width:45px}
+td:last-child{padding-right:18px}
+tbody tr[data-ready]{cursor:pointer}
+tbody tr:hover{background:#25282e}
+tbody tr.chosen{background:#322a22}
+td b,td small{max-width:240px;display:block;overflow:hidden;text-overflow:ellipsis}
+td small{font-size:12px;margin-top:3px}
+input[type=checkbox]{width:17px;height:17px;min-height:0;margin:0;vertical-align:middle;accent-color:var(--amber)}
+.ok{color:var(--green)}
+.clock{color:var(--dim);font-variant-numeric:tabular-nums}
+.export{padding:16px 18px;background:#202328;border-top:1px solid var(--line)}
+#empty{text-align:center;padding:46px 16px}
+#empty strong{font-size:19px;display:block;margin-bottom:8px}
+#empty p{max-width:510px;margin:0 auto 18px}
+#empty svg{color:var(--amber);width:38px;margin-bottom:8px}
+#manual{width:100%;height:100px;background:#101114;color:white}
+details{margin:20px 0 32px}
+details p{max-width:800px;margin:10px 0}
+summary:hover{color:white}
+@media(max-width:740px){main,.top{padding:0 14px}.top .sub{display:none}.row{margin-top:20px}.end{margin:0}.source{width:100%}.controls,.line,.export{gap:10px;padding-left:12px;padding-right:12px}.line .end{margin-bottom:8px}.export .end{width:100%}.export button{flex:1}.controls label{max-width:100%}input{max-width:100%}h1{font-size:26px}}
+</style></head>
+<body><header><div class="top"><div class="brand">OXM<span>.GG</span></div><div class="sub">Loot companion</div><div class="status">Local only</div></div></header>
+<main>
+<div class="row"><div><h1>Raid loot</h1><p>Review saved awards and prepare a loot import for OXM.GG.</p></div>
+<div class="end"><button id="demo">Try demo</button><button id="mixed">Try mixed demo</button><button class="primary" id="open">Open OXMRaid.lua</button><input id="file" type="file" accept=".lua" hidden></div></div>
+<section class="controls" aria-label="Source and raid window">
+<div class="source"><b id="name">No save selected</b><small id="state">Waiting for a character file</small></div>
+<button id="watch" class="switch" role="switch" aria-checked="false" hidden>Watch file</button>
+<button id="next" hidden>Simulate save</button>
+<label>Raid start · local time<input type="datetime-local" id="start" required></label>
+<label>Duration<select id="duration"><option value="2">2 hours</option><option value="4">4 hours</option><option value="8" selected>8 hours</option><option value="12">12 hours</option><option value="24">24 hours</option></select></label>
+<div id="splitPanel" hidden>
+<label for="split">Raid split<select id="split" aria-describedby="tag splitInfo"></select></label>
+<div><code id="tag"></code><small id="splitInfo"></small></div>
+</div>
+</section>
+<div role="status" id="message"></div>
+<section class="board" aria-label="Loot review">
+<div class="line"><button id="ready" aria-pressed="true">Ready · 0</button><button id="review" aria-pressed="false">Needs review · 0</button><small id="excluded" class="end"></small></div>
+<div class="scroll" id="scroll"><table hidden id="table"><thead><tr><th><label id="bulkLabel" title="Select new awards on every page. Check previous exports individually to retry."><input type="checkbox" id="all" aria-label="Select new awards on all pages"> New</label></th><th>Time</th><th>Item</th><th>Recipient</th><th>Spec</th><th>Delivery</th></tr></thead><tbody id="list"></tbody></table>
+<div id="empty"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 13V5h10l4 4h10v4M2 13h28l-3 14H5Z"/><path d="M13 20h6"/></svg>
+<strong id="heading">Start with a saved raid</strong><p id="help">Choose the master looter’s OXMRaid.lua from the character’s SavedVariables folder after a reload or logout.</p>
+<button id="sample">Explore sample loot</button></div></div>
+<div class="line" id="pages" hidden><button id="prev">← Previous</button><small id="range"></small><button id="more">Next →</button></div>
+<div class="export"><div><b id="count">0 selected</b><small id="exportHint">Paste into Loot Import for the correct split on OXM.GG.</small></div>
+<div class="end"><button id="download" disabled>Save CSV</button><button id="copy" class="primary" disabled>Copy for OXM</button></div>
+<textarea hidden readonly id="manual" aria-label="Selected Gargul CSV"></textarea></div></section>
+<details><summary>Local history archive</summary>
+<p>Save every raid and split in the loaded snapshot, including bank and disenchant records. The JSON includes recipient names, item IDs, award times in Unix seconds, decisions and local submission marks. Malformed rows are counted and skipped.</p>
+<p>Keep this file private. It omits notes, gear, split tags and character IDs. It cannot restore your save or be imported as loot. Your selection and submission marks stay unchanged.</p>
+<button id="archive" disabled>Save history JSON</button></details>
+<details><summary>Where is my file and what gets exported?</summary>
+<p>Open your WoW folder, then WTF → Account → account → realm → character → SavedVariables → OXMRaid.lua. Select the loot host’s character. If Watch file is available, turn it on to check for saved changes while this page is visible. Otherwise reopen the file after each save.</p>
+<p>Select only awards for the intended raid. The time window includes its start and excludes its end. Check dates, recipients and the split before importing. A matching loot receipt or trade partner and player response are required. Manual awards and mismatches stay in Needs review. Resolve those in game. Guild bank, disenchant and already uploaded entries are excluded.</p>
+<p>When a save covers multiple splits, choose one by its tag and local award times. Counts include awards that need review. Legacy awards have no split tag. Check their recipients carefully. Invalid tags are excluded. The CSV does not select a destination on OXM.GG.</p>
+<p><b>New</b> selects ready awards across all pages, skipping IDs already copied or saved here. Select a previous export individually to retry it. A changed award needs a fresh review. Closing or refreshing the page clears this local record. Manual clipboard fallback cannot confirm a copy.</p>
+<p>Use Gargul CSV for the same raid every time. Switching formats can double-count loot. BIS counts as main spec. The file includes award IDs and timestamps. The current website reads the date only. No notes or gear are exported. Copying does not mark awards as uploaded. Closing this page clears the selection.</p>
+<button id="fallback">Choose a one-time snapshot</button></details>
+</main><script>@CODE@</script></body></html>

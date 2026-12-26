@@ -1,0 +1,1 @@
+Icons of Blizzard Entertainment, unchanged and in their own size, named by file ID. They were read from the installed game (WoW Forever 1.60.1, TBC Anniversary 2.5.6). Only the studio and the checks use them, because they have no game client: the addon takes its icons from the game and the zip has none of these files. `tests/client-icons.txt` has their names.

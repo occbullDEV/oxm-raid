@@ -1,0 +1,74 @@
+# Every job only reads the repository. There are no secrets here, and pull requests
+# from forks run with "pull_request", never with "pull_request_target".
+name: Check
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  # A new push to a pull request stops the run of the old one. Runs on main finish.
+  group: check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Quick checks, options: --quick }
+          - { name: Long checks 1, options: --long --part 1/2 }
+          - { name: Long checks 2, options: --long --part 2/2 }
+          - { name: Studio in Chrome, options: --browser }
+          - { name: Windows, options: --quick, os: windows-latest }
+          - { name: macOS, options: --quick, os: macos-latest }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/check.mjs ${{ matrix.options }}
+      # What a newcomer does by hand has to work on their system too.
+      - if: matrix.os
+        shell: bash
+        run: |
+          pnpm studio
+          pnpm package
+          mkdir -p "$RUNNER_TEMP/Interface/AddOns"
+          pnpm link-addon "$RUNNER_TEMP/Interface/AddOns"
+          test -f "$RUNNER_TEMP/Interface/AddOns/OXMRaid/OXMRaid.toc"
+          pnpm link-addon --remove "$RUNNER_TEMP/Interface/AddOns"
+          test -f OXMRaid/OXMRaid.toc
+          git diff --exit-code
+  zip:
+    name: Addon zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, package-manager-cache: false }
+      - run: node scripts/package.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/*.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+  # One name to require in the branch settings, whatever the jobs above are called.
+  passed:
+    name: All checks
+    if: always()
+    needs: [checks, zip]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1

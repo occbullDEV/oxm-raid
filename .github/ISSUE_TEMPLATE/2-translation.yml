@@ -1,0 +1,45 @@
+name: Translation problem
+description: A sentence is wrong, strange, cut off or still in English
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in any language. You do not need to know how to code.
+
+        To correct the file yourself, read [docs/TRANSLATING.md](https://github.com/occbullDEV/oxm-raid/blob/main/docs/TRANSLATING.md).
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Deutsch
+        - Français
+        - Español (EU)
+        - Español (AL)
+        - Português
+        - Italiano
+        - Русский
+        - 한국어
+        - 简体中文
+        - 繁體中文
+        - English
+        - A language the addon does not have yet
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What does the addon say now?
+      description: Copy the text, or add a screenshot. Please take out character and guild names.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+      description: Write what a raider in your language would say. If you only know that it is wrong, say so.
+  - type: input
+    id: place
+    attributes:
+      label: Where did you see it?
+      placeholder: Settings, Loot, a message in raid chat

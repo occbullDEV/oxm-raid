@@ -1,0 +1,53 @@
+name: Bug report
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in any language. Short answers are fine.
+
+        **Please take out character and guild names** from texts, codes, saved files and screenshots.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - WoW Forever
+        - TBC Anniversary
+        - Both
+        - Only the studio (no game)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      description: You see it in the addon window. Type /oxr to open it.
+      placeholder: 0.7.0
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language of the game and of the addon
+      placeholder: German game, addon in English
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what happened?
+      description: One step per line. Say if you were raid leader, master looter or raider.
+      placeholder: |
+        1. I was master looter in a raid of 25.
+        2. I clicked Award.
+        3. Nothing happened. I expected the item to go to the winner.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Lua error
+      description: Type /console scriptErrors 1 in the game, do the steps again and copy the error. Leave it empty if there is none.
+      render: text

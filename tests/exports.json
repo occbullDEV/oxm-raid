@@ -1,0 +1,5 @@
+{
+  "Gargul": "dateTime,character,itemID,offspec,id,oxmEpoch\n2027-01-15,Mira Stone,18832,1,oxr-Player-1-1-1800000000-1,1800000000\n2027-01-15,Mira Stone,18832,0,oxr-Player-1-1-1800000000-2,1800000000",
+  "RC": "player,date,time,id,itemID,itemName,itemString,response,votes,class,instance,boss,oxmOffspec,note,roll,gear1,gear2,oxmEpoch\nMira Stone,2027/01/15,09:00:00,oxr-Player-1-1-1800000000-1,18832,\"Blade, of Fire\",item:18832,OS,0,MAGE,Molten Core,,1,,,,,1800000000\nMira Stone,2027/01/15,09:00:00,oxr-Player-1-1-1800000000-2,18832,\"Blade, of Fire\",item:18832,MS,0,MAGE,Molten Core,,0,,,,,1800000000",
+  "Nota": "date;itemID;itemName;player;note\n15-01-2027;18832;Blade, of Fire;Mira Stone;OS\n15-01-2027;18832;Blade, of Fire;Mira Stone;MS"
+}

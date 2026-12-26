@@ -1,0 +1,20 @@
+## Interface: 16001, 20505, 20506
+## Interface-Forever: 16001
+## Interface-TBC: 20506
+## Title: |cffe8be8fOXM|r Raid: website data
+## IconTexture: Interface\AddOns\OXMRaid\Media\Ox.tga
+## Notes: Raids, assignments and loot from oxm.gg. The OXM Sync app writes this folder.
+## Notes-deDE: Raids, Zuweisungen und Loot von oxm.gg. Die App OXM Sync schreibt diesen Ordner.
+## Notes-frFR: Raids, assignations et butin d'oxm.gg. L'application OXM Sync écrit ce dossier.
+## Notes-esES: Raids, asignaciones y botín de oxm.gg. La aplicación OXM Sync escribe esta carpeta.
+## Notes-esMX: Raids, asignaciones y botín de oxm.gg. La aplicación OXM Sync escribe esta carpeta.
+## Notes-ptBR: Raides, atribuições e saque do oxm.gg. O aplicativo OXM Sync grava esta pasta.
+## Notes-itIT: Incursioni, assegnazioni e bottino da oxm.gg. L'app OXM Sync scrive questa cartella.
+## Notes-ruRU: Рейды, назначения и добыча с oxm.gg. Эту папку заполняет приложение OXM Sync.
+## Notes-koKR: oxm.gg의 공격대, 임무, 전리품. OXM Sync 앱이 이 폴더에 기록합니다.
+## Notes-zhCN: 来自 oxm.gg 的团队活动、任务分工和战利品。此文件夹由 OXM Sync 写入。
+## Notes-zhTW: 來自 oxm.gg 的團隊活動、任務分配和戰利品。此資料夾由 OXM Sync 寫入。
+## Version: 0.7.0
+
+Data.lua
+Wanted.lua

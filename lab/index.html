@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OXM Raid Studio</title>
+<link rel="icon" href="FAVICON">
+<style>
+/*FONTS*/
+/*STYLE*/
+:root{--vault:url("VAULT_IMAGE")}
+@media(prefers-reduced-motion:no-preference){.switchThumb[data-slide=true]{transition:left .14s ease-out}}
+</style>
+<main data-view="window">
+<header>
+  <div class="identity"><img id="ox" alt=""><h1>OXM Raid <span>Studio</span></h1></div>
+  <select id="build" aria-label="Client"><option value="16001">Forever</option><option value="bandalar">Forever · Bandalar seats</option><option value="raid40">Forever · 40 players</option><option value="20506">TBC Anniversary</option></select>
+  <select id="language" aria-label="Language of the addon"><option value="enUS">English</option><option value="deDE">Deutsch</option><option value="frFR">Français</option><option value="esES">Español (EU)</option><option value="esMX">Español (AL)</option><option value="ptBR">Português</option><option value="itIT">Italiano</option><option value="ruRU">Русский</option><option value="koKR">한국어</option><option value="zhCN">简体中文</option><option value="zhTW">繁體中文</option></select>
+  <div class="segment" id="views" role="group" aria-label="View"><button data-view="window" aria-pressed="true">Window</button><button data-view="all" aria-pressed="false">Side by side</button><button data-view="screens" aria-pressed="false">Screens</button></div>
+  <div class="controls"><button id="planOpen" aria-haspopup="dialog">Plan file</button><button id="practice" aria-haspopup="dialog">Test codes</button><button id="restart" aria-keyshortcuts="r">Start over<kbd aria-hidden="true">R</kbd></button></div>
+</header>
+<aside id="panel" aria-label="Scenarios">
+<div class="find"><input id="find" type="search" placeholder="Find a scenario" aria-label="Find a scenario" aria-keyshortcuts="/" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+<nav id="jump" aria-label="Scenario groups"><button data-group="group-council">Council</button><button data-group="group-rolls">Rolls</button><button data-group="group-plans">Plans</button><button data-group="group-trades">Trades</button><button data-group="group-history">History</button><button data-group="group-tools">Tools</button></nav>
+<div id="scenes">
+<section class="group" id="group-council" aria-labelledby="title-council">
+<h3 id="title-council">Loot council</h3>
+<div class="scene"><button data-run="council" aria-describedby="about-council">Practice loot council</button><p id="about-council">One drop, three answers and the first vote</p></div>
+<div class="scene"><button data-run="lootCard" aria-describedby="about-lootCard">Answer on the loot card</button><p id="about-lootCard">Two drops while a raider's window is closed</p></div>
+<div class="scene"><button data-run="queueVotes" aria-describedby="about-queueVotes">Queue several votes</button><p id="about-queueVotes">Five drops. Put the next votes in order</p></div>
+<div class="scene"><button data-run="planVotes" aria-describedby="about-planVotes">Plan council picks</button><p id="about-planVotes">Five drops, two already have a council winner</p></div>
+<div class="scene"><button data-run="planBagVotes" aria-describedby="about-planBagVotes">Plan bag votes</button><p id="about-planBagVotes">Four drops looted first and decided later</p></div>
+<div class="scene"><button data-run="preassign" aria-describedby="about-preassign">Check a council pick</button><p id="about-preassign">See who is meant to get Brutality Blade</p></div>
+<div class="scene"><button data-run="reserves" aria-describedby="about-reserves">Practice soft reserves</button><p id="about-reserves">Two players share three reserves on one item</p></div>
+<div class="scene"><button data-run="voters" aria-describedby="about-voters">Review voter changes</button><p id="about-voters">Who can vote after a new council list</p></div>
+<div class="scene"><button data-run="loot" aria-describedby="about-loot">Open two identical drops</button><p id="about-loot">Two Brutality Blades in the loot window</p></div>
+<div class="scene"><button data-run="tie" aria-describedby="about-tie">Simulate a top tie</button><p id="about-tie">Two players roll 89, then roll again</p></div>
+<div class="scene"><button data-run="sweep" aria-describedby="about-sweep">Test mixed auto-loot</button><p id="about-sweep">Some items are picked up for you</p></div>
+</section>
+<section class="group" id="group-rolls" aria-labelledby="title-rolls">
+<h3 id="title-rolls">Group loot</h3>
+<div class="scene"><button data-run="roll" aria-describedby="about-roll">Start a group roll</button><p id="about-roll">Need, greed or pass on one item</p></div>
+<div class="scene"><button data-run="pair" aria-describedby="about-pair">Start two group rolls</button><p id="about-pair">Two items at once, answered one by one</p></div>
+<div class="scene"><button data-run="resolve" aria-describedby="about-resolve">Resolve group roll</button><p id="about-resolve">The game picks the winner of the oldest roll</p></div>
+</section>
+<section class="group" id="group-plans" aria-labelledby="title-plans">
+<h3 id="title-plans">Assignments</h3>
+<div class="scene"><button data-run="tonight" aria-describedby="about-tonight">Start in the middle of a raid</button><p id="about-tonight">Two bosses down, four tries on the next</p></div>
+<div class="scene"><button data-run="logQuestion" aria-describedby="about-logQuestion">Ask for the combat log</button><p id="about-logQuestion">The question on the first evening in a raid</p></div>
+<div class="scene"><button data-run="bandalar" aria-describedby="about-bandalar">Load Bandalar example</button><p id="about-bandalar">A full boss plan with map and groups</p></div>
+<div class="scene"><button data-run="showcase" aria-describedby="about-showcase">Load v3 map &amp; groups</button><p id="about-showcase">The example plan of the chosen game version</p></div>
+<div class="scene"><button data-run="roster" aria-describedby="about-roster">Load roster &amp; bench</button><p id="about-roster">Raid groups with a bench</p></div>
+<div class="scene"><button data-run="raidSetup" aria-describedby="about-raidSetup">Set up the raid</button><p id="about-raidSetup">11 players are missing. Invite them from the roster</p></div>
+<div class="scene"><button data-run="sortGroups" aria-describedby="about-sortGroups">Sort the groups</button><p id="about-sortGroups">25 players are here, most in the wrong group</p></div>
+<div class="scene"><button data-run="raidSwaps" aria-describedby="about-raidSwaps">Swap players after a boss</button><p id="about-raidSwaps">A boss is down. Two players come in for the next one</p></div>
+<div class="scene"><button data-run="raidCheck" aria-describedby="about-raidCheck">Raid check</button><p id="about-raidCheck">Before a pull: missing food and flasks, one offline, one unknown</p></div>
+<div class="scene"><button data-run="cooldowns" aria-describedby="about-cooldowns">Cooldowns</button><p id="about-cooldowns">Who has a big help ready. On TBC in a fight, on Forever between two pulls</p></div>
+<div class="scene"><button data-run="cooldownList" aria-describedby="about-cooldownList">Small cooldown list</button><p id="about-cooldownList">Only TBC. The list for fights while the window is closed</p></div>
+<div class="scene"><button data-run="sample" aria-describedby="about-sample">Load sample plan &amp; priorities</button><p id="about-sample">Small plan, wishlists and reserves</p></div>
+<div class="scene"><button data-run="inbox" aria-describedby="about-inbox">Stage plan update</button><p id="about-inbox">A new plan waits in Import</p></div>
+</section>
+<section class="group" id="group-trades" aria-labelledby="title-trades">
+<h3 id="title-trades">Trades</h3>
+<div class="scene"><button data-run="handoffs" aria-describedby="about-handoffs">Bank and disenchant</button><p id="about-handoffs">Send one copy to the bank and one to disenchant</p></div>
+<div class="scene"><button data-run="emptyTrade" aria-describedby="about-emptyTrade">Open empty trade</button><p id="about-emptyTrade">A trade window with nothing in it</p></div>
+<div class="scene"><button data-run="preview" aria-describedby="about-preview">Preview next trade</button><p id="about-preview">Open the trade with the item in place</p></div>
+<div class="scene"><button data-run="hideID" hidden aria-describedby="about-hideID">Hide partner ID</button><p id="about-hideID">The game does not say who you trade with</p></div>
+<div class="scene"><button data-run="changeID" hidden aria-describedby="about-changeID">Change partner ID briefly</button><p id="about-changeID">The partner changes for a moment</p></div>
+<div class="scene"><button data-run="trade" aria-describedby="about-trade">Complete pending trades</button><p id="about-trade">Hand over everything held for later</p></div>
+<div class="scene"><button data-run="returnTrade" aria-describedby="about-returnTrade">Return last traded copy</button><p id="about-returnTrade">The player gives the item back</p></div>
+<div class="scene"><button data-run="tradeTime" aria-describedby="about-tradeTime">Trade time runs out</button><p id="about-tradeTime">Four items to hand over. Players 2 and 3 see theirs in Tonight</p></div>
+<div class="scene"><button data-run="soon" aria-describedby="about-soon">Under 1 min left</button><p id="about-soon">The two hour trade timer is almost over</p></div>
+<div class="scene"><button data-run="expire" aria-describedby="about-expire">Expire first trade window</button><p id="about-expire">The oldest item can no longer be traded</p></div>
+<div class="scene"><button data-run="cancel" hidden aria-describedby="about-cancel">Cancel trade</button><p id="about-cancel">Close the trade without handing over</p></div>
+<div class="scene"><label><input id="wrong" type="checkbox" role="switch" aria-describedby="about-wrong">Trade to the wrong player</label><p id="about-wrong">The next trade opens with someone else</p></div>
+</section>
+<section class="group" id="group-history" aria-labelledby="title-history">
+<h3 id="title-history">History</h3>
+<div class="scene"><button data-run="historyReview" aria-describedby="about-historyReview">Try history review</button><p id="about-historyReview">Nine awards in all six review groups</p></div>
+<div class="scene"><button data-run="history" aria-describedby="about-history">Try 503 awards</button><p id="about-history">A long season to search and page through</p></div>
+<div class="scene"><button data-run="splitHistory" aria-describedby="about-splitHistory">Try two splits</button><p id="about-splitHistory">Awards from two raids on the same night</p></div>
+<div class="scene"><button data-run="reviewSave" aria-describedby="about-reviewSave">Review saved loot</button><p id="about-reviewSave">Open the saved awards as the website sees them</p></div>
+</section>
+<section class="group" id="group-tools" aria-labelledby="title-tools">
+<h3 id="title-tools">Host tools</h3>
+<div class="scene"><button data-run="advance" aria-describedby="about-advance">Advance 30 seconds</button><p id="about-advance">Timers, rolls and reminders move on for everyone</p></div>
+<div class="scene"><button data-run="close" aria-describedby="about-close">Close loot window</button><p id="about-close">Walk away from the boss</p></div>
+<div class="scene"><button data-run="open" aria-describedby="about-open">Reopen addon</button><p id="about-open">Bring the window back after closing it</p></div>
+</section>
+<p id="nothing" hidden>Nothing found. Try a shorter word.</p>
+</div>
+<details id="conditions"><summary>Game conditions <span id="enabled"></span></summary>
+<div class="options">
+<div class="group">
+<h3>People</h3>
+<div class="scene"><button data-run="lead" aria-describedby="about-lead">Swap raid leader</button><p id="about-lead">The third player takes the lead</p></div>
+<div class="scene"><button data-run="masterSwap" aria-describedby="about-masterSwap">Swap master looter</button><p id="about-masterSwap">Another player becomes master looter</p></div>
+<div class="scene"><button data-run="assistant" id="assistantRole" aria-describedby="about-assistant">Remove assistant role</button><p id="about-assistant">The third player loses the vote</p></div>
+<div class="scene"><button data-run="connection" id="connection" aria-describedby="about-connection">Disconnect raider</button><p id="about-connection">The second player goes offline</p></div>
+<div class="scene"><button data-run="whisper" aria-describedby="about-whisper">Simulate whisper reply</button><p id="about-whisper">A player without the addon answers</p></div>
+</div>
+<div class="group">
+<h3>Reloads</h3>
+<div class="scene"><button data-run="reloadVote" aria-describedby="about-reloadVote">Simulate host reload</button><p id="about-reloadVote">Reload in the middle of a vote</p></div>
+<div class="scene"><button data-run="expiredRules" aria-describedby="about-expiredRules">Reload with expired rules</button><p id="about-expiredRules">Come back after the 90 second limit</p></div>
+<div class="scene"><button id="reloadPeer" aria-haspopup="dialog" aria-describedby="about-reloadPeer">Reload raider</button><p id="about-reloadPeer">Reload just this player</p></div>
+<div class="scene"><label><input id="coldBag" type="checkbox" role="switch" aria-describedby="about-coldBag">Delay trade tooltip on vote reload</label><p id="about-coldBag">Bag details arrive late</p></div>
+</div>
+<div class="group">
+<h3>Loot window</h3>
+<div class="scene"><button data-run="longQueue" aria-describedby="about-longQueue">Open 24 drops</button><p id="about-longQueue">Scroll through a very full window</p></div>
+<div class="scene"><button data-run="filters" aria-describedby="about-filters">Open filter test</button><p id="about-filters">Sample priorities with loot filters</p></div>
+<div class="scene"><button data-run="delayedFilters" aria-describedby="about-delayedFilters">Test late item data</button><p id="about-delayedFilters">Item details arrive after the window opens</p></div>
+<div class="scene"><label><input id="restrict" type="checkbox" role="switch" aria-describedby="about-restrict">Raider ineligible for slot 1</label><p id="about-restrict">The second player cannot receive it</p></div>
+<div class="scene"><label><input id="gameAuto" type="checkbox" role="switch" aria-describedby="about-gameAuto">Game auto-loot enabled</label><p id="about-gameAuto">The game picks up loot on its own</p></div>
+</div>
+<div class="group">
+<h3>The next time, something goes wrong</h3>
+
+<div class="scene"><label><input id="fail" type="checkbox" role="switch" aria-describedby="about-fail">The next award fails</label><p id="about-fail">The award does not reach the player</p></div>
+<div class="scene"><label><input id="earlyClose" type="checkbox" role="switch" aria-describedby="about-earlyClose">Close before pickup confirmation</label><p id="about-earlyClose">The bag updates, the loot slot does not</p></div>
+<div class="scene"><label><input id="misdirect" type="checkbox" role="switch" aria-describedby="about-misdirect">Wrong loot recipient</label><p id="about-misdirect">Chat names a different winner</p></div>
+<div class="scene"><label><input id="lose" type="checkbox" role="switch" aria-describedby="about-lose">Drop the next packet</label><p id="about-lose">One addon message gets lost</p></div>
+</div>
+<div class="group">
+<h3>Slow connection</h3>
+
+<div class="scene"><label><input id="pausePlan" type="checkbox" role="switch" aria-describedby="about-pausePlan">Pause plan delivery to seat 2</label><p id="about-pausePlan">The second player gets no plan</p></div>
+<div class="scene"><label><input id="pauseRules" type="checkbox" role="switch" aria-describedby="about-pauseRules">Block host rule confirmation</label><p id="about-pauseRules">The old host stays silent after a swap</p></div>
+</div>
+</div>
+</details>
+</aside>
+<div class="play">
+<div class="toolbar">
+<nav id="seats" aria-label="Players"></nav>
+<div class="look">
+<label><input id="listToggle" type="checkbox" role="switch" aria-controls="panel" checked>Scenarios</label>
+<label><input id="backdrop" type="checkbox" role="switch" checked>Backdrop</label>
+<div class="segment" id="sizes" role="group" aria-label="Window size"><button data-size="fit" aria-pressed="false">Fit</button><button data-size="100" aria-pressed="false">100%</button><button data-size="125" aria-pressed="false">125%</button></div>
+</div>
+</div>
+<div id="stage">
+<div id="window"><div id="screen"></div></div>
+<div id="all" hidden></div>
+<div id="screens" hidden></div>
+</div>
+<footer>
+<div id="activity" role="status"></div>
+<button id="retry" hidden>Start over and run it</button>
+<span id="state">Starting Lua 5.1…</span>
+<details id="messages"><summary>Message log</summary><div id="log" aria-live="polite"></div></details>
+</footer>
+</div>
+</main>
+<div id="tip" aria-hidden="true" hidden></div>
+<dialog id="reloadSeat" aria-labelledby="reloadTitle" aria-describedby="reloadInfo">
+  <h2 id="reloadTitle"></h2>
+  <p id="reloadInfo">Saved settings, bags and game rolls stay. Unsent notes and pending messages are lost.</p>
+  <label><input id="reconnect" type="checkbox" role="switch" aria-describedby="reconnectInfo"> Test a dropped connection</label>
+  <p id="reconnectInfo">Simulate logging back in. Drop sync requests for the first second, then watch for the automatic retry.</p>
+  <form method="dialog" class="controls"><button autofocus>Cancel</button><button id="reloadConfirm" class="primary" type="button">Reload seat</button></form>
+</dialog>
+<dialog id="reviewSave" aria-labelledby="reviewTitle">
+<form method="dialog" class="controls"><h2 id="reviewTitle">Saved loot</h2><button>Back to the studio</button></form>
+<iframe sandbox="allow-scripts allow-downloads" title="Simulated awards"></iframe>
+</dialog>
+<dialog id="codes" aria-label="Practice imports">/*BOOK*/</dialog>
+<dialog id="planFile" aria-labelledby="planTitle">
+  <div class="controls"><h2 id="planTitle">Assignment updates</h2><button id="planClose" aria-label="Close assignment updates">Close</button></div>
+  <p>Choose an assignment export from OXM, saved as a .txt file. It waits in the leader’s Import page here. Nothing is sent to the game or to oxm.gg.</p>
+  <div class="planBox">
+    <div class="controls"><b id="planName">No file selected</b><button id="planPick">Choose file</button><input id="planInput" type="file" accept=".txt" hidden></div>
+    <p id="planInfo" role="status"></p>
+    <label id="planToggle" hidden><input type="checkbox" role="switch" id="planWatch">Watch for changes <span>Every 5 seconds while visible</span></label>
+    <small id="planFallback" hidden>This is a snapshot. Choose the file again after saving changes.</small>
+  </div>
+  <h3>Try an assignment swap</h3>
+  <p>Use <button id="planBefore">Before</button> and apply it on the leader. Then try <button id="planAfter">After</button> to compare positions. Both samples are part of the studio.</p>
+  <p id="planHelp" role="status"></p>
+  <div class="controls"><button id="planClear">Clear file</button><button id="planStage" class="primary">Stage in Import</button></div>
+</dialog>
+<script type="module">
+/*RUNTIME*/
+const config=/*CONFIG*/
+// Synthetic loot-slot texture IDs use local stand-ins in the offline drill.
+;[134154,134530,135240,135237,'backpack','clipboard-paste',132381,134316].forEach((key,i)=>config.equipment[90001+i]=config.equipment[key]||config.icons[key])
+const $=id=>document.getElementById(id)
+const record=s=>{$('log').textContent=[s,...$('log').textContent.split('\n')].slice(0,80).join('\n')}
+let feedback=''
+function guide(){
+  const message=(feedback||clients[active].ctx.practiceHint($('pausePlan').checked))
+  if($('activity').textContent===message)return
+  $('activity').textContent=message
+  $('activity').scrollTop=0
+}
+function log(s){feedback=s;record(s);guide()}
+let clients=[],active=0,count=0,loss=0,last='',busy=false
+let raiderOffline=false
+const online=i=>i!==1||!raiderOffline
+function colour(el,s){
+  let col=''
+  for(const part of s.split(/(\|cff[\da-f]{6}|\|r|\|T[^|]+\|t)/i)){
+    if(part.startsWith('|cff')) col='#'+part.slice(4)
+    else if(part==='|r')col=''
+    else if(part.startsWith('|T')){
+      const m=part.match(/\\([a-z0-9_ -]+)\.tga:(\d+)(?::(\d+))?\|t$/i)
+      const item=part.match(/^\|T(\d+):(\d+):[\d:]+\|t$/)
+      const src=item?config.equipment[item[1]]:m&&config.icons[m[1]]
+      if(!src)continue
+      const img=document.createElement('img')
+      img.src=src;img.alt='';if(item)img.style.objectViewBox='inset(8%)';img.height=Number((item||m)[2]);img.width=Number(m?.[3]||img.height)
+      el.append(img)
+    }
+    else if(part){const t=document.createElement('span');t.textContent=part;t.style.color=col;el.append(t)}
+  }
+}
+const frame=$('screen')
+const widgets=new Map()
+const carets=new WeakMap()
+const noteCarets=new WeakMap()
+const skipCarets=new WeakMap()
+const draftCarets=o=>o.draft==='skips'?skipCarets:o.draft?carets:noteCarets
+// Remember the opener by client and widget ID. Switching to the assistant
+// destroys the leader DOM, including the original Award button.
+const returnFocus=new WeakMap()
+const claimFocus=new WeakMap()
+const backToClaims='Priorities/Back to list/'
+const mineBack='Mine/Back to list/'
+const mineEntry='Priorities/My claims/'
+// Preserve the keyboard path through a slow lookup. These actions must keep
+// distinct identities so a pointer press cannot become a different command.
+const lookupFocus=new Map([
+  ['options/startPosting','options/stopPosting'],['options/stopPosting','options/startPosting'],
+  ['Import/View changes/','Import/Back to review/'],['Import/Back to review/','Import/View changes/'],
+  ['Plan changes','Changes/Back to plan/'],['Changes','Changes/Back to plan/'],
+  ['Import/Check code/','Import/Back to paste/'],
+  ['Import/View picks/','Import/Back from picks/'],['Import/Back from picks/','Import/View picks/'],
+  ['Open update','Import/Back to paste/'],
+  [mineEntry,mineBack],[mineBack,mineEntry],
+  ['Mine/Request mine/','Mine/Cancel request/'],['Mine/Cancel request/','Mine/Request mine/'],
+  ['Mine/Next page/','Mine/Cancel request/'],['Mine/Previous/','Mine/Cancel request/'],
+  ['Mine/Allow requests/','Mine/Stop requests/'],['Mine/Stop requests/','Mine/Allow requests/']
+])
+// Lua recycles the same button for different actions. A surviving DOM node
+// is only a safe return target if it still represents the original action.
+const actionLabel=el=>el.getAttribute('aria-label')||el.textContent.trim()
+const dialogBack=dialog=>[...dialog.querySelectorAll('.click')].find(b=>['Back','Back to Jump to','Back to raid'].includes(actionLabel(b)))
+function planSearchLabel(dialog){
+  if(dialog==='Raid duties')return 'Find a raider'
+  if(dialog==='My duties'||dialog?.startsWith('Duties for '))return 'Find a boss, duty, phase or note'
+  return 'Find a boss, phase or raider'
+}
+const intent=el=>el.oxState.action||el.oxState.nav||actionLabel(el)
+function findIntent(id,key,copy){
+  if(key==='skipField'||/^Filters\/(skip|restore)\/\d+$/.test(key)){
+    const field=frame.querySelector('input[inputmode="numeric"]')
+    if(field)return field
+  }
+  const same=widgets.get(id)
+  if(same?.matches('.click')&&intent(same)===key)return same
+  const matches=[...widgets.values()].filter(el=>el.matches('.click')&&intent(el)===key)
+  if(matches.length===1)return matches[0]
+  // Follow the physical drop across screens. Each vote gets a new round ID.
+  const opened=/^Loot\/(?:MASTER|BAG)\/(.+)$/.exec(key)
+  if(opened){
+    const candidate=[...widgets.values()].find(el=>el.oxState.copy===opened[1]&&el.matches('.click')&&/^Loot\/candidate\//.test(intent(el)))
+    if(candidate)return candidate
+  }
+  if(copy&&/^Loot\/(?:Award|Assign later|Cancel|Waiting)\//.test(key)){
+    const row=[...widgets.values()].find(el=>el.matches('.click')&&/^Loot\/(?:MASTER|BAG|TRADE|VERIFY)\//.test(intent(el))&&intent(el).split('/')[2]===copy)
+    if(row)return row
+  }
+  const successor=lookupFocus.get(key)
+  if(successor){
+    const target=[...widgets.values()].find(el=>el.matches('.click')&&intent(el)===successor)
+    if(target)return target
+  }
+  return frame.querySelector('.navLink[aria-current="page"]')
+}
+let press
+frame.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.click')
+  press=el&&{el,key:intent(el)}
+})
+frame.addEventListener('click',e=>{
+  const held=press
+  press=null
+  if(e.detail&&held&&(e.target.closest('.click')!==held.el||intent(held.el)!==held.key)){
+    e.stopPropagation()
+    e.preventDefault()
+  }
+},true)
+function showConditions(){
+  const n=$('conditions').querySelectorAll('input:checked:enabled').length+Number(raiderOffline)
+  $('enabled').textContent=n?n+' active':''
+}
+$('conditions').onchange=()=>{showConditions();if(clients[active])guide()}
+// Float above the toggle on desktop so expanding it never pushes the raid
+// out of view. Leave the narrow, stacked layout in normal document flow.
+const desktop=matchMedia('(min-width:1000px)')
+function closeConditions(){
+  const menu=$('conditions')
+  if(menu.contains(document.activeElement))menu.querySelector('summary').focus({preventScroll:true})
+  menu.open=false
+}
+function dismissConditions(e){
+  if(desktop.matches&&$('conditions').open&&!$('conditions').contains(e.target))$('conditions').open=false
+}
+document.addEventListener('pointerdown',dismissConditions)
+document.addEventListener('focusin',dismissConditions)
+$('conditions').onkeydown=e=>{
+  if(e.key==='Escape'){
+    closeConditions()
+  }
+}
+// Frames outside the main window. Buttons and fields on them stay clickable.
+function floatDrag(el,o,c){
+  el.onpointerdown=e=>{
+    if(e.button||e.target.closest('.click,input'))return
+    const zoom=Number(frame.style.zoom)||1,x=e.clientX,y=e.clientY
+    el.setPointerCapture(e.pointerId)
+    const at=m=>[o.x+(m.clientX-x)/zoom,o.y+(m.clientY-y)/zoom]
+    el.onpointermove=m=>{const [l,t]=at(m);el.style.left=l+'px';el.style.top=t+'px'}
+    el.onpointerup=m=>{
+      el.onpointermove=el.onpointerup=null
+      const [l,t]=at(m)
+      if(l===o.x&&t===o.y)return
+      el.oxKey=''
+      c.floatDrop(o.i,l,t)
+      draw()
+    }
+  }
+}
+let owner
+function draw(){
+  const c=clients[active].ctx
+  guide()
+  const raw=c.snapshot()
+  if(owner===c&&raw===last)return
+  last=raw
+  const before=frame.querySelector('textarea')
+  if((before?.oxState?.draft||before?.oxState?.response) && owner){
+    const store=draftCarets(before.oxState)
+    if(before.value)store.set(owner,{response:before.oxState.response,start:before.selectionStart,end:before.selectionEnd,scroll:before.scrollTop,left:before.scrollLeft})
+    else store.delete(owner)
+  }
+  if(owner!==c){
+    frame.replaceChildren()
+    widgets.clear()
+    owner=c
+  }
+  // The Lua widget index is stable within a client. Keep focused controls
+  // attached and preserve creation order when a hidden sibling returns.
+  const snapshot=JSON.parse(raw)
+  const activeButton=frame.contains(document.activeElement)&&document.activeElement.closest('.click')
+  const prior=activeButton&&{id:activeButton.oxState.i,key:intent(activeButton),copy:activeButton.oxState.copy}
+  const visible=new Set(snapshot.map(o=>o.i))
+  for(const [id,el] of widgets)if(!visible.has(id)){
+    el.remove()
+    widgets.delete(id)
+  }
+  const previous=new Map()
+  const modal=snapshot.find(o=>o.layer===30)
+  const opening=modal&&!widgets.has(modal.i)
+  if(opening){
+    if(prior)returnFocus.set(c,prior)
+    else if(document.activeElement?.oxState?.search==='skip')returnFocus.set(c,{key:'skipField'})
+  }
+  for(const o of snapshot){
+    const parent=widgets.get(o.p)||frame
+    let el=widgets.get(o.i)
+    if(!el){
+      el=document.createElement(o.search?'input':o.k==='EditBox'?'textarea':'div')
+      widgets.set(o.i,el)
+      const sibling=previous.get(parent)
+      parent.insertBefore(el,sibling?sibling.nextSibling:parent.firstChild)
+    }
+    previous.set(parent,el)
+    if(parent.oxState?.window)el.inert=!!modal&&o.i!==modal.i
+    // Settings recycles the same Lua row for unrelated controls. Include
+    // its action in the thumb's key even if the two values happen to match.
+    if(o.thumb)o.setting=parent.parentElement?.oxState?.action
+    // The same empty Find field can change purpose without changing its text.
+    if(o.search==='plan')o.searchLabel=planSearchLabel(modal?.dialog)
+    const key=JSON.stringify(o)
+    if(el.oxKey===key&&!o.highlight)continue
+    const old=el.oxState
+    el.oxKey=key
+    el.oxState=o
+    el.className=o.k+(o.click?' click':'')+(o.rail?' rail':'')+(o.nav?' navLink':'')
+    if(o.thumb){
+      el.classList.add('switchThumb')
+      el.dataset.slide=String(!!o.setting&&o.setting===old?.setting)
+    }
+    if(o.nav){
+      el.setAttribute('aria-label',o.nav)
+      if(o.selected)el.setAttribute('aria-current','page')
+      else el.removeAttribute('aria-current')
+    }
+    if(o.scale)el.style.zoom=String(o.scale)
+    if(o.rail){
+      el.dataset.compact=String(o.w<100)
+      el.dataset.slide=String(!!o.slide)
+    }
+    if(o.layer===30)el.setAttribute('role','dialog')
+    if(old?.click&&!o.click){
+      el.removeAttribute('tabindex')
+      el.removeAttribute('role')
+      el.onclick=el.onkeydown=null
+    }
+    if(old?.tip&&!o.tip)el.removeAttribute('title')
+    if(old?.rotation||old?.angle!=null)el.style.transform=''
+    if(old?.mask)el.style.mask=''
+    if(old?.round)el.style.borderRadius=''
+    const px=x=>x+'px'
+    Object.assign(el.style,{left:px(o.x),top:px(o.y),width:px(o.w),height:px(o.h),background:o.bg||'',
+      fontFamily:faceOf(o.face||"Body"),fontSize:px(o.size||13),justifyContent:o.align==='CENTER'?'center':o.align==='RIGHT'?'flex-end':'flex-start'})
+
+    if(o.clip)Object.assign(el.style,{overflow:'hidden',isolation:'isolate'})
+    if(o.layer!=null)el.style.zIndex=o.layer+2
+    if(o.outline){
+      const thick=o.outline==='THICKOUTLINE'
+      Object.assign(el.style,{fontFamily:faceOf(o.face),fontWeight:'normal',
+        overflow:'visible',webkitTextStroke:(thick?4:3)+'px rgba(0,0,0,.8)',paintOrder:'stroke fill'})
+    }
+    if(o.sprite && !o.mask && config.icons[o.sprite]){
+      el.style.background='url("'+config.icons[o.sprite]+'") center/contain no-repeat'
+      if(o.round)el.style.borderRadius='50%'
+      if(o.rotation)el.style.transform='rotate('+o.rotation+'rad)'
+    }
+    if(o.room || o.mask){
+      const [l,r,t,b]=o.uv || [0,1,0,1]
+      const placement=' '+px(-o.w*l/(r-l))+' '+px(-o.h*t/(b-t))+' / '+(100/(r-l))+'% '+(100/(b-t))+'% no-repeat'
+      if(o.room && config.rooms[o.room])el.style.background='url("'+config.rooms[o.room]+'")'+placement
+      if(o.mask && config.icons[o.mask])el.style.mask='url("'+config.icons[o.mask]+'")'+placement
+      if(o.rotation)el.style.transform='rotate('+o.rotation+'rad)'
+    }
+    if(o.art&&config.equipment[o.art]){
+      el.style.background='url("'+config.equipment[o.art]+'") center/119% no-repeat'
+      if(o.round)el.style.borderRadius='50%'
+    }
+    if(o.skin){
+      const art='url("'+config.icons[o.skin]+'")'
+      if(o.slice)el.style.webkitMaskBoxImage=art+' '+o.slice+' fill / '+o.slice+'px stretch'
+      else el.style.mask=art+' 0 0 / 100% 100% no-repeat'
+    }
+    if(o.alpha!=null)el.style.opacity=o.alpha
+    if(o.fade&&o.fade!==old?.fade)el.animate([{opacity:0},{opacity:o.alpha??1}],{duration:120,easing:'ease-out'})
+    if(o.wrap)el.classList.add('wrap')
+    if(o.angle!=null){el.style.marginTop=px(-o.h/2);el.style.transformOrigin='0 50%';el.style.transform='rotate('+o.angle+'rad)'}
+    if(o.float)floatDrag(el,o,c)
+    if(o.search==='note'){
+      el.type='text'
+      el.setAttribute('aria-label','Note for the council')
+      el.maxLength=96
+      el.autocomplete='off'
+      Object.assign(el.style,{padding:'0 10px',outlineOffset:'-1px',borderRadius:'6px'})
+      if(el.value!==(o.text||''))el.value=o.text||''
+      if(o.focus&&!old?.focus)el.focus({preventScroll:true})
+      el.oninput=()=>safe(()=>c.noteText(o.i,el.value))
+      el.onkeydown=e=>{
+        if(e.key!=='Escape'&&e.key!=='Enter')return
+        e.preventDefault()
+        e.stopPropagation()
+        safe(()=>c.noteKey(o.i,e.key==='Enter'))
+      }
+    }else if(o.search){
+      el.type='text'
+      const skip=o.search==='skip'
+      const plan=o.search==='plan'
+      el.setAttribute('aria-label',o.search==='route'?'Item ID or link to route':skip?'Item ID or link to skip or restore':plan?o.searchLabel:'Find by raider, item ID or link')
+      el.maxLength=plan?80:o.search==='route'?513:512
+      el.spellcheck=false
+      el.autocomplete='off'
+      if(el.value!==(o.text||''))el.value=o.text||''
+      if(o.search==='route'&&o.focus&&!old?.focus)el.focus({preventScroll:true});el.oninput=()=>safe(()=>c.searchText(el.value))
+      el.onkeydown=e=>{
+        if(e.key==='Escape'||e.key==='Enter'){
+          e.preventDefault()
+          e.stopPropagation()
+          if(e.key==='Escape')safe(()=>c.searchText(''))
+          else if(plan)safe(()=>c.submitPlanSearch())
+          else if(skip){
+            safe(()=>c.submitSkip())
+            return
+          }
+          el.blur()
+        }
+      }
+    }else if(o.k==='EditBox'){
+      el.spellcheck=false
+      el.readOnly=!!o.invite
+      el.style.wordBreak=o.invite?'normal':''
+      el.style.overflowWrap=o.invite?'anywhere':''
+      el.setAttribute('aria-label',o.sheetNote?'Reply sheet note':o.profile?'Council profile code':o.rollCopy?'Roll message':o.invite?'Group invitation':o.draft==='skips'?'Items to always skip':o.draft?'Import text':o.response?'Response note':'Raid text')
+      if(el.value!==(o.text||''))el.value=o.text||''
+      el.oninput=()=>{
+        feedback=''
+        if(c.paste(el.value))draw()
+        else guide()
+      }
+      // Import and response notes share the same edit box. An explicit
+      // transition between them can leave the focus flag true throughout.
+      const enteringDraft=(o.draft||o.response)&&(!old||old.draft!==o.draft||old.response!==o.response)
+      if(o.focus&&(!old?.focus||enteringDraft))el.focus({preventScroll:true})
+      if(o.highlight&&o.highlight!==true){
+        // WoW uses UTF-8 bytes. Textareas use UTF-16 and normalize line breaks.
+        const bytes=new TextEncoder().encode(o.text)
+        const offset=n=>new TextDecoder().decode(bytes.subarray(0,n)).replace(/\r\n?/g,'\n').length
+        const start=offset(o.highlight.first)
+        // Changing the selection alone leaves Chrome scrolled to the old
+        // caret. Measure wrapped rows only on an explicit Select line click.
+        const probe=el.cloneNode(false)
+        probe.value=el.value.slice(0,start)+'X'
+        Object.assign(probe.style,{visibility:'hidden',height:'0',width:el.clientWidth+'px',border:'0',overflow:'hidden'})
+        el.after(probe)
+        const top=probe.scrollHeight
+        probe.remove()
+        el.focus({preventScroll:true})
+        el.setSelectionRange(start,offset(o.highlight.last),'backward')
+        el.scrollTop=top-el.clientHeight/2
+      }else if(o.highlight){if(o.invite||o.profile)el.focus({preventScroll:true});el.select()}
+      if(enteringDraft){
+        const saved=draftCarets(o).get(c)
+        if(saved&&saved.response===o.response&&el.value){
+          el.setSelectionRange(saved.start,saved.end)
+          el.scrollTop=saved.scroll
+          el.scrollLeft=saved.left
+        }
+      }
+    }else if(o.text!==old?.text){
+      el.replaceChildren()
+      if(o.text)colour(el,o.text)
+      // The last span clips long text. Leave room for g, p and y.
+      if(!o.wrap&&el.lastElementChild)el.lastElementChild.style.padding='.15em 0'
+    }
+    if(o.tip)el.title=o.tip.replace(/\|T[^|]+\|t/g,"").replace(/\|cff[\da-f]{6}|\|r/gi,'')
+    if(!o.nav&&el.hasAttribute('aria-label')&&old?.click)el.removeAttribute('aria-label')
+    if(o.click){
+      el.tabIndex=0
+      if(!o.switch)el.setAttribute('role','button')
+      el.onclick=()=>safe(()=>{
+        feedback=''
+        const key=intent(el)
+        if(/^Priorities\/(claim|hard)\//.test(key))claimFocus.set(c,{id:o.i,key})
+        c.labClick(o.i)
+        if(c.hasPending()){
+          const result=c.handoff($('fail').checked,!raiderOffline&&$('misdirect').checked,$('earlyClose').checked)
+          if(result===true&&!raiderOffline)$('misdirect').checked=false
+          if(result==='early')$('earlyClose').checked=false
+          $('fail').checked=false
+          showConditions()
+        }
+      })
+      el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)el.click()}}
+    }
+    if(o.switch){
+      el.setAttribute('role','switch')
+      el.setAttribute('aria-checked',String(o.switch==='on'))
+      el.setAttribute('aria-disabled',String(!o.click))
+    }else if(old?.switch){
+      el.removeAttribute('aria-label')
+      el.removeAttribute('aria-description')
+      el.removeAttribute('aria-checked')
+      el.removeAttribute('aria-disabled')
+      if(!o.click)el.removeAttribute('role')
+    }
+  }
+  // Labels are child widgets rendered after each button. Only icon-only
+  // controls need their tooltip as an accessible name.
+  for(const o of snapshot)if(o.switch){
+    const el=widgets.get(o.i)
+    const [label,help]=el.querySelectorAll(':scope > .font')
+    if(label)el.setAttribute('aria-label',label.textContent.trim())
+    if(help)el.setAttribute('aria-description',help.textContent.trim())
+    else if(o.tip)el.setAttribute('aria-description',el.title)
+  }else if(o.click&&o.tip&&!o.nav){
+    const el=widgets.get(o.i)
+    if(!el.textContent.trim())el.setAttribute('aria-label',el.title)
+    else el.removeAttribute('aria-label')
+  }
+  if(modal){
+    const dialog=widgets.get(modal.i)
+    dialog.setAttribute('aria-label',modal.dialog||'Confirm action')
+    if(!opening&&document.activeElement!==document.body&&!(activeButton&&!activeButton.matches('.click')))return
+    if(!dialog.contains(document.activeElement))dialogBack(dialog)?.focus({preventScroll:true})
+  }else if(!modal&&returnFocus.has(c)){
+    const {id,key,copy}=returnFocus.get(c)
+    if(document.activeElement===document.body)findIntent(id,key,copy)?.focus({preventScroll:true})
+    returnFocus.delete(c)
+  }else if(!modal&&prior&&(document.activeElement===document.body||document.activeElement===activeButton)){
+    const back=prior.key===backToClaims&&claimFocus.get(c)
+    const detail=/^Priorities\/(claim|hard)\//.test(prior.key)&&[...widgets.values()].find(el=>el.oxState.action===backToClaims)
+    const next=back?findIntent(back.id,back.key):detail||findIntent(prior.id,prior.key,prior.copy)
+    if(back)claimFocus.delete(c)
+    if(next&&next!==activeButton)next.focus({preventScroll:true})
+  }
+}
+frame.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return
+  const dialog=frame.querySelector('[role=dialog]')
+  if(dialog){
+    dialogBack(dialog)?.click()
+  }else if(frame.querySelector('.rail [title="Collapse navigation"]')){
+    frame.querySelector('.rail [title="Collapse navigation"]').click()
+  }else if(e.target.tagName==='TEXTAREA')e.target.blur()
+  else {
+    const back=[...widgets.values()].find(el=>el.oxState.action===backToClaims||el.oxState.action===mineBack)
+    // A programmatic click alone leaves focus on the departing page's action.
+    back?.focus({preventScroll:true})
+    back?.click()
+  }
+})
+// A click while the raid is still loading runs as soon as it is ready.
+let waiting
+function safe(fn){
+  if(starting)waiting=fn
+  if(busy)return
+  try{fn();draw();showConditions()}catch(error){log(String(error));console.error(error)}
+}
+function seat(i){
+  if(!online(i))return
+  feedback=''
+  active=i;last=''
+  $('reloadPeer').textContent='Reload '+clients[i||1].ctx.identity()
+  $('reloadPeer').disabled=!online(i||1)||i===2&&clients[0].ctx.labMaster()===3
+  for(const [j,b] of [...$('seats').querySelectorAll('button')].entries())b.setAttribute('aria-pressed',j===i)
+  draw()
+}
+function connectionControls(){
+  const button=$('seats').querySelectorAll('button')[1]
+  button.disabled=raiderOffline
+  button.querySelector('span').textContent=raiderOffline?'Offline':'Raider'
+  button.title=raiderOffline?'Reconnect in Game conditions':''
+  $('connection').textContent=(raiderOffline?'Reconnect ':'Disconnect ')+clients[1].ctx.identity()
+  $('wrong').disabled=raiderOffline
+  $('misdirect').disabled=raiderOffline
+}
+function tick(batch=false){
+  if(busy||clients.length!==3)return
+  for(const [i,v] of clients.entries()){
+    const roll=v.ctx.rollText()
+    if(roll&&online(i)){for(const vm of clients)vm.ctx.systemText(roll);record(roll)}
+    const data=v.ctx.pulse()
+    const disconnected=outage?.client===v && outage.ticks>0
+    if(disconnected && --outage.ticks===0)outage=null
+    const reminder=v.ctx.takeReminder()
+    // Keep clocks and drafts alive, draining packets instead of replaying
+    // them on reconnect. Login packet loss is a separate, one-second drill.
+    if(!online(i))continue
+    if(reminder){
+      const message=v.ctx.identity()+' · '+reminder
+      if(i===active&&(!feedback||feedback.startsWith('Under one minute')))log(message)
+      else record(message)
+    }
+    if(!data)continue
+    for(const frame of data.split('\n')){
+      const [target,msg]=frame.includes('\t')?frame.split('\t'):['',frame]
+      count++
+      if(disconnected && /^hello(:|$)/.test(msg)){loss++;record(v.ctx.identity()+' · Login sync request dropped');continue}
+      if($('lose').checked){$('lose').checked=false;loss++;record('Packet dropped');showConditions();continue}
+      if($('pauseRules').checked&&msg.startsWith('rulesok:')){loss++;record('Host confirmation dropped');continue}
+      const sender=v.ctx.identity()
+      for(const [j,w] of clients.entries())if(i!==j&&(!target||target===w.ctx.identity())){
+        if(!online(j)){loss++;continue}
+        if(j===1&&$('pausePlan').checked&&/^((seen:)?plan|delta|edits):/.test(msg)){loss++;continue}
+        w.ctx.eventsIn(sender,msg,target?'WHISPER':'RAID')
+      }
+      if(!target)record(sender+'   →   '+msg.split(':')[0]+'   ·   '+msg.length+' bytes')
+    }
+  }
+  $('state').textContent=(raiderOffline?'2 online':'3 online')+'   ·   '+count+' messages   ·   '+loss+' dropped'
+  if(!batch&&clients[active].ctx.updated())draw()
+  if(!batch)studioTick()
+}
+let createSeat,outage
+$('reconnect').onchange=()=>{
+  $('reloadConfirm').textContent=$('reconnect').checked?'Reconnect':'Reload seat'
+}
+$('reloadPeer').onclick=()=>{
+  if(busy||clients.length!==3)return
+  const c=clients[active||1].ctx
+  closeConditions()
+  const reason=c.reloadBlock()
+  if(reason)return log(c.identity()+' · '+reason)
+  $('reloadTitle').textContent='Reload '+c.identity()+'?'
+  $('reconnect').checked=false
+  $('reconnect').onchange()
+  $('reloadSeat').showModal()
+}
+$('reloadConfirm').onclick=async()=>{
+  if(busy)return
+  const i=active||1, previous=clients[i]
+  $('reloadSeat').close()
+  const reason=previous.ctx.reloadBlock()
+  if(reason)return log(reason)
+  busy=true
+  $('build').disabled=$('language').disabled=true
+  try{
+    const reconnect=$('reconnect').checked
+    const next=await createSeat(i,previous.ctx.saveSeat(),reconnect)
+    if(reconnect)outage={client:next,ticks:4}
+    clients[i]=next
+    previous.global.close()
+    seat(i)
+    record(next.ctx.identity()+(reconnect?' reconnected. Simulating one second of lost sync requests.':' reloaded. Requesting raid updates.'))
+  }catch(error){log('Could not reload this seat.');console.error(error)}
+  finally{busy=false;$('build').disabled=$('language').disabled=false}
+}
+// Korean and Chinese are drawn with a font of the game there, with one of the system here.
+const gameFont={koKR:',"Malgun Gothic",sans-serif',zhCN:',"Microsoft YaHei UI",sans-serif',zhTW:',"Microsoft JhengHei UI",sans-serif'}
+const faceOf=face=>face+(gameFont[$('language').value]||'')
+let starting=false,startAgain=false
+async function start(){
+  // A second change while the raid is still loading runs right after it.
+  if(starting)startAgain=true
+  if(busy)return
+  starting=true
+  planFiles.reset()
+  busy=true
+  try{
+    for(const vm of clients)vm.global.close()
+    clients=[];count=0;loss=0;outage=null;raiderOffline=false
+    feedback=$('log').textContent=$('activity').textContent=''
+    studioReset()
+    const bandalarSeats=$('build').value==='bandalar'
+    const fullRaid=$('build').value==='raid40'
+    const version=bandalarSeats||fullRaid?16001:Number($('build').value)
+    $('earlyClose').checked=$('fail').checked=$('lose').checked=$('pausePlan').checked=$('pauseRules').checked=$('wrong').checked=$('misdirect').checked=$('gameAuto').checked=false
+    $('coldBag').checked=$('restrict').checked=false
+    $('assistantRole').textContent='Remove assistant role'
+    $('reloadPeer').disabled=false
+    closeConditions()
+    document.querySelector('[data-run="masterSwap"]').textContent='Swap master looter'
+    splitControls(false)
+    showConditions()
+    tradeControls(false)
+    $('seats').querySelectorAll('button').forEach(el=>el.remove())
+    await document.fonts.load('12px FallbackTitle')
+    const meter=document.createElement('canvas').getContext('2d')
+    const wrapMeter=document.createElement('div')
+    wrapMeter.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none'
+    createSeat=async(i,saved,reconnect=false)=>{
+      const vm=await Lua.create({customWasmUri:config.wasm})
+      try{
+        if(saved)vm.ctx.reloadData=saved
+        vm.ctx.reconnectSeat=reconnect
+        vm.ctx.version=version
+        // Let the trade or loot action finish writing its own status first.
+        vm.ctx.showLabChat=(text,channel)=>queueMicrotask(()=>{
+          if(clients[i]!==vm||!online(i))return
+          const message='Simulated '+channel+' · '+text
+          if(i===active)log(message)
+          else record(message)
+        })
+        vm.ctx.measureWrapped=(face,size,width,str)=>{
+          wrapMeter.style.font=size+'px/1.4 '+faceOf(face)
+          wrapMeter.style.width=width+'px'
+          wrapMeter.textContent=str
+          document.body.append(wrapMeter)
+          const height=wrapMeter.offsetHeight
+          wrapMeter.remove()
+          return height
+        }
+        vm.ctx.measureCaption=(face,size,str)=>{
+          meter.font=size+'px '+faceOf(face)
+          return meter.measureText(str).width
+        }
+        vm.ctx.bandalarSeats=bandalarSeats
+        vm.ctx.fullRaid=fullRaid
+        vm.ctx.who=i+1
+        vm.ctx.clientLocale=$('language').value
+        await vm.doString('A={}\nfunction GetLocale() return clientLocale end\n'+config.facade+'\n'+config.bridge)
+        for(const [at,s] of config.scripts.entries()){vm.ctx.src=s;vm.ctx.srcName=config.names[at];await vm.doString('assert(loadstring(src,srcName))("OXMRaid",A)')}
+        await vm.doString('function hasPending() return A.pending~=nil end function identity() return A.me end function control(k) if k=="sample" then example() elseif k=="loot" then openDrops() elseif k=="close" then closeDrops() elseif k=="roll" then beginRoll() elseif k=="trade" then trade() else A.show("Loot") end end boot()')
+        await vm.doString(studioLua)
+        return vm
+      }catch(error){vm.global.close();throw error}
+    }
+    for(let i=0;i<3;i++){
+      const vm=await createSeat(i)
+      clients.push(vm)
+      const b=document.createElement('button')
+      const avatar=document.createElement('img')
+      avatar.src=config.equipment[[626008,bandalarSeats?625999:626001,626004][i]]
+      avatar.style.objectViewBox='inset(8%)'
+      avatar.alt=''
+      const character=document.createElement('strong')
+      character.style.fontWeight='inherit'
+      character.style.color='#'+await vm.doString('return A.W.classColors[A.W.class(A.me)] or A.W.c.pearl')
+      character.textContent=vm.ctx.identity()
+      b.append(avatar,character)
+      const role=document.createElement('span')
+      role.textContent=['Leader & master looter','Raider','Council assistant'][i]
+      b.append(role)
+      b.onclick=()=>safe(()=>seat(i))
+      dressSeat(b,i)
+      $('seats').append(b)
+    }
+    connectionControls()
+    seat(0)
+    clients[0].ctx.control('sample')
+    clients[0].ctx.showcase(version===16001?config.bandalar:config.examples[1],true)
+    draw()
+    if(bandalarSeats)log('Send the plan as Bram, then check Plan on Briar and Ash.')
+    else if(fullRaid)log('3 playable seats and 37 simulated players. Start a vote and choose All players.')
+    else record('Sample encounter loaded.')
+  }catch(error){log(String(error));console.error(error)}
+  finally{busy=starting=false}
+  if(startAgain){
+    startAgain=false
+    return start()
+  }
+  const fn=waiting
+  waiting=null
+  if(fn&&clients.length)safe(fn)
+}
+$('screen').onwheel=e=>{
+  if(e.target.tagName==='TEXTAREA'||e.ctrlKey||!e.deltaY||busy||!clients[active])return
+  e.preventDefault()
+  try{if(clients[active].ctx.wheel(-Math.sign(e.deltaY)))draw()}
+  catch(error){log(String(error));console.error(error)}
+}
+$('restart').onclick=start
+$('build').onchange=$('language').onchange=start
+$('restrict').onchange=()=>safe(()=>clients.forEach(v=>v.ctx.restrictSlot($('restrict').checked)))
+function splitControls(split){
+  $('assistantRole').disabled=split
+  document.querySelector('[data-run="lead"]').disabled=split
+  document.querySelector('[data-run="sample"]').textContent=split?'Load sample priorities':'Load sample plan & priorities'
+}
+function tradeControls(open){
+  document.querySelector('[data-run="emptyTrade"]').hidden=open
+  document.querySelector('[data-run="preview"]').hidden=open
+  document.querySelector('[data-run="returnTrade"]').hidden=open
+  document.querySelector('[data-run="hideID"]').hidden=!open
+  document.querySelector('[data-run="changeID"]').hidden=!open
+  document.querySelector('[data-run="cancel"]').hidden=!open
+  document.querySelector('[data-run="trade"]').textContent=open?'Complete this trade':'Complete pending trades'
+  $('wrong').disabled=open||raiderOffline
+}
+for(const b of document.querySelectorAll('[data-run]'))b.onclick=()=>safe(()=>{
+  feedback=''
+  const k=b.dataset.run
+  const first=clients[0].ctx, master=first.labMaster()-1, returning=master===2
+  const controller=first.labController()-1
+  const loot=clients[master].ctx, host=clients[controller].ctx
+  if(k==='connection'){
+    if(clients.some(v=>v.ctx.tradePending()||v.ctx.hasPending()))return log('Finish the open award or trade first.')
+    raiderOffline=!raiderOffline
+    for(const v of clients)v.ctx.labConnection(!raiderOffline)
+    connectionControls()
+    closeConditions()
+    seat(online(active)?active:controller)
+    return log(clients[1].ctx.identity()+(raiderOffline?' is offline. Reconnect in Game conditions.':' reconnected and requested raid updates.'))
+  }
+  if(k==='voters'){
+    if(active!==controller)return log('Switch to '+host.identity()+' to review voter changes.')
+    const profile=$('build').value
+    const row=config.samples[profile==='raid40'?'16001':profile].find(r=>r.title==='Council changes')
+    const message=host.practiceVoters(row.code)
+    if(message)log(message)
+    return
+  }
+  if(k==='lootCard'){
+    if(raiderOffline)return log('Reconnect the raider in Game conditions before starting a practice round.')
+    if($('build').value==='raid40')return log('Choose a three-player client such as Forever to practice the loot card.')
+    if(clients.some(v=>!v.ctx.readyForCouncil('council')))return log('Existing work kept. Use Start over for a fresh practice round.')
+    const code=config.samples[$('build').value].find(row=>row.drill==='council').code
+    for(const v of clients)v.ctx.practiceLootCard(code)
+    closeConditions()
+    seat(1)
+    return record('Loot card · '+clients[1].ctx.identity()+' has the main window closed. Answer both items on the card.')
+  }
+  if(['council','reserves','preassign','queueVotes','planVotes','planBagVotes','handoffs'].includes(k)){
+    if(raiderOffline)return log('Reconnect the raider in Game conditions before starting a practice round.')
+    const profile=$('build').value
+    if(k==='handoffs'&&profile==='raid40')return log('Choose a three-player client such as Forever to practice bank and disenchant.')
+    if(k==='council'&&profile==='raid40')return log('Choose a three-player client such as Forever to practice loot council.')
+    if(clients.some(v=>!v.ctx.readyForCouncil(k))||$('conditions').querySelector('input:checked'))
+      return log('Existing work kept. Use Start over for a fresh practice round.')
+    if(k==='handoffs'){
+      closeConditions()
+      seat(0)
+      return log(first.practiceHandoffs())
+    }
+    const samples=config.samples[profile==='raid40'?'16001':profile]
+    if(k==='preassign'||k==='planVotes'||k==='planBagVotes'){
+      closeConditions()
+      seat(0)
+      if(k==='preassign')return log(first.practicePicks(samples.find(row=>row.title==='Council preassignment').code))
+      const code=samples.find(row=>row.title==='Two council winners').code
+      return log(k==='planBagVotes'?first.practicePlanBagVotes(code):first.practicePlanVotes(code))
+    }
+    const code=k==='queueVotes'?'':samples.find(row=>row.drill===k).code
+    const id=first.practiceCouncil(code,k)
+    for(const peer of clients.slice(1))peer.ctx.joinCouncil(id,k)
+    closeConditions()
+    seat(0)
+    if(k==='queueVotes')return record('Five drops · Slot 1 is open. Choose Queue next to order the other four.')
+    record(k==='reserves'?'Soft reserves · '+first.identity()+' ×1 · '+clients[1].ctx.identity()+' ×2.'
+      :'Practice loot council · council pick for '+clients[1].ctx.identity()+' · one host vote.')
+    return
+  }
+  if(k==='masterSwap'){
+    const rules=clients.map(v=>v.ctx.swapRules())
+    if(first.labLeader()!==1||!rules.every(Boolean))return log('Use master loot with the original leader. Finish any edits and close loot before switching.')
+    if(rules[0]!==rules[2])return log('Wait for the council settings to sync before switching hosts.')
+    const next=returning?1:3
+    clients.forEach(v=>v.ctx.labMaster(next))
+    const roles=$('seats').querySelectorAll('button span')
+    roles[0].textContent=returning?'Leader & master looter':'Raid leader'
+    roles[2].textContent=returning?(first.labAssistant()?'Council assistant':'Raider'):'Master looter'
+    b.textContent=returning?'Swap master looter':'Return master looter'
+    closeConditions()
+    b.closest('aside').scrollTop=0
+    splitControls(!returning)
+    seat(next-1)
+    if($('pauseRules').checked)return log('Host confirmation blocked. After six seconds, check Who votes in Settings.')
+    return log(returning?'Check the original host’s rules in Settings.':'Check inherited rules, then load priorities or open two drops here.')
+  }
+  if(returning&&(k==='roll'||k==='pair'))return log('Choose Return master looter before switching to group loot.')
+  if(first.labLeader()!==1&&['sample','roster','bandalar','showcase','inbox'].includes(k))return log('Restore the original leader first.')
+  if(k==='sample'&&(host.masterBusy()||host.awaitingDecision()||host.editing()||host.hasPending()||host.tradePending()))return log('Finish edits and close loot before loading samples.')
+  if(returning&&k==='sample'){
+    seat(master)
+    loot.example(true)
+    return
+  }
+  if(k==='reviewSave'){
+    const modal=$('reviewSave'), preview=modal.querySelector('iframe')
+    const bytes=new TextEncoder().encode(host.practiceSave())
+    let binary=''
+    for(const b of bytes)binary+=String.fromCharCode(b)
+    preview.srcdoc=config.companion.replace('name="practice-save" content=""','name="practice-save" content="'+btoa(binary)+'"')
+    modal.onclose=()=>preview.removeAttribute('srcdoc')
+    modal.showModal()
+  }
+  else if(k==='history'||k==='splitHistory'||k==='historyReview'){
+    seat(controller)
+    log(host.historySample(k==='splitHistory',k==='historyReview'))
+  }
+  else if(k==='roster'){seat(0);clients[0].ctx.rosterSample(config.rosters[$('build').value==='20506'?1:0])}
+  else if(k==='tonight'){
+    const plan=$('build').value==='20506'?config.examples[1]:config.bandalar
+    const said=clients.map(v=>v.ctx.practiceTonight(plan))
+    return log(said[active])
+  }
+  else if(k==='logQuestion')return log(clients[active].ctx.practiceQuestion())
+  else if(k==='bandalar'){seat(0);clients[0].ctx.showcase(config.bandalar)}
+  else if(k==='showcase'){seat(0);clients[0].ctx.showcase(config.examples[$('build').value==='20506'?1:0])}
+  else if(k==='inbox'){
+    const reason=planBlock()
+    if(reason)return log(reason)
+    const profile=$('build').value
+    clients[0].ctx.stagePlan(profile==='bandalar'?config.bandalar:config.examples[profile==='20506'?1:0])
+  }
+  else if(k==='reloadVote'||k==='expiredRules'){
+    if(active!==controller)return log('Switch to '+host.identity()+' first.')
+    if($('screen').querySelector('textarea'))return log('Finish editing before simulating a reload.')
+    log(host.reloadVote(k==='expiredRules',$('coldBag').checked))
+  }
+  else if(k==='raidSetup'||k==='sortGroups'){seat(0);log(first.practiceSetup(k==='sortGroups'))}
+  else if(k==='raidSwaps'){seat(0);log(first.practiceSwaps())}
+  else if(k==='raidCheck'){seat(0);log(first.practiceRaidCheck())}
+  else if(k==='cooldowns'||k==='cooldownList'){seat(0);log(first.practiceCooldowns(k==='cooldownList'))}
+  else if(k==='tradeTime'){
+    seat(0)
+    const said=first.practiceTradeTime()
+    // The winners get their list as real messages. Only the page is opened for them.
+    if(first.studioOwes())for(const v of clients.slice(1))v.ctx.studioShow('Tonight')
+    log(said)
+  }
+  else if(k==='soon')log(host.expireWindow(true))
+  else if(k==='expire'){
+    seat(controller)
+    if($('screen').querySelector('textarea'))return log('Finish editing before expiring a trade window.')
+    log(host.expireWindow())
+  }
+  else if(k==='hideID'||k==='changeID'){
+    seat(controller)
+    if(host.awaitingDecision()||$('screen').querySelector('textarea'))return log('Finish editing or close the confirmation first.')
+    log(host.simulatePartner(k==='changeID'))
+  }
+  else if(k==='returnTrade'){
+    seat(controller)
+    if(host.awaitingDecision()||$('screen').querySelector('textarea'))return log('Finish editing or close the confirmation first.')
+    log(host.returnTrade())
+  }
+  else if(k==='trade'||k==='preview'||k==='emptyTrade'||k==='cancel'){
+    seat(controller)
+    const preview=k==='preview'||k==='emptyTrade'
+    if(preview && $('screen').querySelector('textarea'))return log('Finish editing before previewing a trade.')
+    if(host.awaitingDecision())return log('Finish the pending confirmation first.')
+    const wrong=!raiderOffline&&$('wrong').checked
+    log(k==='cancel'?host.cancelTrade():preview?host.previewTrade(wrong,k==='emptyTrade'):host.trade(wrong))
+    tradeControls(host.tradePending())
+    if(!raiderOffline)$('wrong').checked=false
+  }
+  else if(k==='assistant'){
+    if(host.labLeader()===3)return log('Restore the original leader first.')
+    const promote=!host.labAssistant()
+    clients.forEach(v=>v.ctx.labAssistant(promote))
+    $('seats').querySelectorAll('button span')[2].textContent=promote?'Council assistant':'Raider'
+    $('assistantRole').textContent=promote?'Remove assistant role':'Restore assistant role'
+    log(clients[2].ctx.identity()+(promote?' is an assistant again. Cast a new vote if eligible.':' is now a raider. Check View voters.'))
+  }
+  else if(k==='lead'||k==='close'){
+    const swap=k==='lead'
+    if(swap&&!loot.changingLeader())return log('Open two identical drops first. Finish any open award.')
+    closeConditions()
+    if(!swap)loot.closeDrops()
+    if(swap||loot.labLeader()!==1){
+      const leader=swap&&loot.labLeader()===1?3:1
+      clients.forEach(v=>v.ctx.labLeader(leader))
+      const roles=$('seats').querySelectorAll('button span')
+      roles[0].textContent=leader===1?'Leader & master looter':'Master looter'
+      roles[2].textContent=leader===3?'Raid leader':loot.labAssistant()?'Council assistant':'Raider'
+      $('assistantRole').disabled=leader===3
+      log(clients[leader-1].ctx.identity()+' leads the raid. '+(swap?'The first seat still handles loot. Check Loot there.':'Original roles restored.'))
+    }
+  }
+  else if(k==='open')clients[active].ctx.control(k)
+  else if(k==='whisper'){
+    closeConditions()
+    const result=host.whisperSample()
+    if(active===controller&&host.awaitingDecision())record(result)
+    else log(result)
+  }
+  else if(k==='advance'){
+    for(let i=0;i<120;i++)tick(true)
+    log('Advanced all three seats by 30 seconds.')
+  }
+  else if(k==='tie'){
+    if(host.awaitingDecision())return log('Finish the pending confirmation first.')
+    const lines=host.tieSample()
+    if(!lines)return log('Start a roll with at least two playable seats. Simulate a tie before anyone rolls.')
+    for(const line of lines.split('\n')){
+      for(const v of clients)v.ctx.systemText(line)
+      log(line)
+    }
+    for(let i=0;i<124;i++)tick(true)
+    seat(controller)
+    log('Advanced 31 seconds. Click Roll again, then Roll on the two tied seats.')
+  }
+  else if(k==='resolve'){
+    const id=clients[0].ctx.oldestRoll()
+    const scores=clients.map(v=>v.ctx.groupScore())
+    if(scores.includes(-2))return log('Start a group roll first.')
+    if(clients.some(v=>v.ctx.oldestRoll()!==id))return log('Roll IDs disagree. Choose Start over.')
+    if(scores.includes(-1))return log('Choose roll #'+id+' on all online seats or wait for expiry.')
+    const top=Math.max(...scores),winner=top?scores.indexOf(top)+1:0
+    clients.forEach(v=>v.ctx.resolveRoll(winner))
+    const next=clients[0].ctx.oldestRoll()
+    log('Roll #'+id+' · '+(winner?'Won by '+clients[winner-1].ctx.identity()+'.':'Everyone passed.')+(next?' Resolve #'+next+' next.':''))
+  }
+  else if(['roll','pair','loot','sweep','filters','delayedFilters','longQueue'].includes(k)){
+    const rolling=k==='roll'||k==='pair'
+    const drill=['sweep','filters','delayedFilters','longQueue'].includes(k)
+    if(clients.some(v=>v.ctx.tradePending()||v.ctx.hasPending()||v.ctx.groupScore()!==-2))return log('Finish the open award or resolve the group roll first.')
+    if(loot.masterBusy())return log('Close the loot window, finish the active round or end practice in the addon first.')
+    if(loot.awaitingDecision())return log('Finish the pending confirmation first.')
+    if(drill&&loot.editing())return log('Finish editing before the loot drill.')
+    if(rolling){
+      clients.forEach(v=>{
+        v.ctx.beginRoll()
+        if(k==='pair')v.ctx.beginRoll(17103)
+      })
+      log(k==='pair'?'Open a Roll now row. Try Next roll on each seat, then resolve twice.':'Open Loot on each character to choose a roll.')
+    }
+    else {
+      if(drill)seat(master)
+      clients.forEach(v=>v.ctx.masterMode())
+      const auto=$('gameAuto').checked
+      if(k==='longQueue'){
+        closeConditions()
+        loot.longQueue(auto)
+        log('24 drops. Compare the preview slot with the first visible row.')
+      }else if(k==='filters'||k==='delayedFilters'){
+        closeConditions()
+        loot.filterDrops(auto,k==='delayedFilters')
+        log(k==='delayedFilters'?'Item data arrived. In Ask mode use Queue ready to recheck filters.':'Use Queue once for a single copy. Close loot window before repeating.')
+      }else if(k==='sweep'){
+        loot.mixedDrops(auto)
+        log('Mixed window closed. See Loot check for each request and any skipped slots.')
+      }else{
+        loot.openDrops(auto)
+        log('Two drops are ready. Open Loot on '+loot.identity()+' to start a council.')
+      }
+    }
+    $('seats').querySelector('button span').textContent=rolling?'Leader & council':returning?'Raid leader':'Leader & master looter'
+  }
+  else{seat(0);clients[0].ctx.control(k)}
+})
+/*PLANFILE*/
+/*CODES*/
+const sampleSeat=row=>{
+  const ctx=clients[0].ctx,leader=ctx.labLeader()-1,host=ctx.labController()-1
+  if(row.mixed&&active===host)return host
+  return row.loot?host:leader
+}
+function sampleAction(row){
+  if(row.mixed&&clients.length===3&&clients[0].ctx.labController()!==clients[0].ctx.labLeader()){
+    return 'Check code → '+(sampleSeat(row)===clients[0].ctx.labLeader()-1?'Assignments':'Loot list')+' → Use it'
+  }
+  return row.action
+}
+
+initCodes(config.samples,{
+  dialog:$('codes'),open:$('practice'),build:$('build'),
+  target:row=>clients.length===3?clients[sampleSeat(row)].ctx.identity():null,
+  action:sampleAction,
+  fill(row){
+    if(busy||!clients.length)return 'Wait for the raid to start.'
+    if(active!==sampleSeat(row))return 'Switch to '+clients[sampleSeat(row)].ctx.identity()+' first.'
+    const screen=$('screen')
+    if(clients[active].ctx.hasPending() || clients[active].ctx.awaitingDecision())return 'Finish the pending action first.'
+    const box=screen.querySelector('textarea')
+    if(box){
+      if(!screen.innerText.includes('Paste a code from oxm.gg'))return 'Return to the main Import screen first.'
+      if(box.value)return 'Your draft is unchanged. Choose Clear text in Import first.'
+    }
+    if(!clients[active].ctx.fillExample(row.code,sampleAction(row)))return 'Clear your saved draft on Import first.'
+    draw()
+    log(sampleAction(row)+' · '+row.expect)
+  }
+})
+/*STUDIO*/
+await start()
+setInterval(()=>{if(!busy)tick()},250)
+</script></html>

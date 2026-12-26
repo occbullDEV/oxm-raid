@@ -1,0 +1,22 @@
+## Interface: 16001, 20505, 20506
+## Interface-Forever: 16001
+## Interface-TBC: 20506
+## Title: |cffe8be8fOXM|r Raid: item data
+## IconTexture: Interface\AddOns\OXMRaid\Media\Ox.tga
+## Notes: Helps keep item data on oxm.gg up to date: item tooltips, sources, vendors, quests, recipes.
+## Notes-deDE: Hält die Gegenstandsdaten auf oxm.gg aktuell: Tooltips, Quellen, Händler, Quests, Rezepte.
+## Notes-frFR: Aide à tenir à jour les objets sur oxm.gg : infobulles, sources, vendeurs, quêtes, recettes.
+## Notes-esES: Ayuda a mantener al día los objetos en oxm.gg: descripciones, fuentes, vendedores, misiones, recetas.
+## Notes-esMX: Ayuda a mantener al día los objetos en oxm.gg: descripciones, fuentes, vendedores, misiones, recetas.
+## Notes-ptBR: Ajuda a manter os itens do oxm.gg em dia: descrições, origens, vendedores, missões, receitas.
+## Notes-itIT: Aiuta a tenere aggiornati gli oggetti su oxm.gg: descrizioni, fonti, venditori, missioni, ricette.
+## Notes-ruRU: Помогает обновлять данные о предметах на oxm.gg: описания, источники, торговцы, задания, рецепты.
+## Notes-koKR: oxm.gg의 아이템 정보를 최신으로 유지합니다: 툴팁, 획득처, 상인, 퀘스트, 제조법.
+## Notes-zhCN: 帮助更新 oxm.gg 的物品数据：提示信息、来源、商人、任务、配方。
+## Notes-zhTW: 協助更新 oxm.gg 的物品資料：提示資訊、來源、商人、任務、配方。
+## Version: 0.7.0
+## SavedVariables: OXMRaidFacts
+
+Data.lua
+Collect.lua
+Items.lua

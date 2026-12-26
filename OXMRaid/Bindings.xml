@@ -1,0 +1,11 @@
+<Bindings>
+	<Binding name="OXMRAID_TOGGLE" header="OXMRAID" category="ADDONS">
+		OXMRaid_Binding("open")
+	</Binding>
+	<Binding name="OXMRAID_LOOT" category="ADDONS">
+		OXMRaid_Binding("loot")
+	</Binding>
+	<Binding name="OXMRAID_PLAN" category="ADDONS">
+		OXMRaid_Binding("plan")
+	</Binding>
+</Bindings>

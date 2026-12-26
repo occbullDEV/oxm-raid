@@ -1,0 +1,6 @@
+node_modules/
+dist/
+scratch/
+__pycache__/
+OXM-*.html
+.DS_Store

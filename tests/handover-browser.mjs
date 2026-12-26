@@ -1,0 +1,57 @@
+// Optional smoke test of the packaged single-file Studio using local Chromium.
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:process.argv[2],headless:true})
+try {
+  const page=await browser.newPage({viewport:{width:1276,height:733}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(String(e)))
+  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
+  await page.route(/^https?:/,route=>route.abort())
+  page.setDefaultTimeout(6000)
+  await page.goto(new URL('../OXM-Raid-Lab.html',import.meta.url).href)
+  const screen=page.locator('#screen')
+  const visible=text=>screen.getByText(text,{exact:true}).first().waitFor()
+  const click=text=>screen.getByText(text,{exact:true}).first().click()
+  const run=key=>page.locator('[data-run="'+key+'"]').click()
+  const screenshot=async name=>{
+    if(process.argv[3])await screen.screenshot({path:process.argv[3]+name+'.png'})
+  }
+  const seats=page.locator('#seats button')
+  const tab=name=>screen.locator('.navLink[aria-label="'+name+'"]').click()
+  try {
+    await seats.first().getByText('Mira Vale',{exact:true}).waitFor()
+    await page.waitForTimeout(1400)
+    await seats.nth(2).click()
+    await tab('Import')
+    const paste=screen.locator('textarea')
+    const code=JSON.stringify({groups:{1:'Test'},wishlists:{18832:['Mira Stone|1|1|1','Kato Dawn|2|1|1']}})
+    await paste.fill(code)
+    await click('Check code')
+    await click('Use it')
+    await visible('Council picks')
+    await page.locator('#conditions summary').click()
+    await run('masterSwap')
+    await seats.nth(2).getByText('Kato Dawn',{exact:true}).waitFor()
+    await tab('Priorities')
+    await visible('Update picks')
+    await tab('Import')
+    await paste.fill(code)
+    await click('Check code')
+    await visible('Same, check what was handed over')
+    await screenshot('takeover')
+    await screen.locator('.Button.click').filter({hasText:/^\s*Council picks\s*$/}).click()
+    await visible('2 to check')
+    assert.equal(await screen.getByText('Check again',{exact:true}).count(),2)
+    assert.equal(await screen.getByText('Added',{exact:true}).count(),0)
+    await screenshot('review')
+    await click('Back to result')
+    await click('Back')
+    assert.equal(await paste.inputValue(),code)
+    await click('Check code')
+    await click('Use it')
+    await visible('Council picks')
+    assert.deepEqual(errors,[])
+    console.log('PASS Forever incoming host checks unchanged picks and can return to draft')
+  }catch(error){console.error((await screen.innerText()).slice(0,900));throw error}
+}finally{await browser.close()}

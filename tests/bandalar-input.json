@@ -1,0 +1,570 @@
+{
+  "width": 1920,
+  "height": 922,
+  "artwork": {
+    "file": "fv_hyjal_summit_bandalar_summit_guardian-floorplan.webp",
+    "kind": "real",
+    "bossId": "fv_hyjal_summit_bandalar"
+  },
+  "backgroundColor": "#111111",
+  "backgroundImage": "https://cdn.oxm.gg/icons/arenas/fv_hyjal_summit_template_v1_floorplan-2.webp",
+  "headerHidden": true,
+  "viewport": {
+    "x": 250,
+    "y": 122,
+    "width": 1130,
+    "height": 639
+  },
+  "steps": [
+    {
+      "id": "step-1",
+      "label": "1",
+      "backgroundImage": "https://cdn.oxm.gg/icons/arenas/fv_hyjal_summit_template_v1_floorplan-2.webp",
+      "elements": [
+        {
+          "x": 268.1,
+          "y": 132.5,
+          "label": "",
+          "color": "#0A0E14",
+          "type": "area",
+          "name": "Healer panel",
+          "shape": "rect",
+          "width": 346.5,
+          "height": 100.5,
+          "opacity": 0.74,
+          "strokeWidth": 1,
+          "id": "node-1"
+        },
+        {
+          "x": 268.1,
+          "y": 132.5,
+          "label": "",
+          "color": "#2ECC71",
+          "type": "area",
+          "name": "Healer accent",
+          "shape": "rect",
+          "width": 3,
+          "height": 100.5,
+          "opacity": 1,
+          "id": "node-2"
+        },
+        {
+          "x": 268.1,
+          "y": 243.5,
+          "label": "",
+          "color": "#0A0E14",
+          "type": "area",
+          "name": "Abilities panel",
+          "shape": "rect",
+          "width": 346.5,
+          "height": 234.8,
+          "opacity": 0.74,
+          "strokeWidth": 1,
+          "id": "node-3"
+        },
+        {
+          "x": 268.1,
+          "y": 243.5,
+          "label": "",
+          "color": "#FF8C00",
+          "type": "area",
+          "name": "Abilities accent",
+          "shape": "rect",
+          "width": 3,
+          "height": 234.8,
+          "opacity": 1,
+          "id": "node-4"
+        },
+        {
+          "type": "area",
+          "shape": "circle",
+          "x": 670.1,
+          "y": 386.1,
+          "width": 183.79999999999995,
+          "height": 183.79999999999995,
+          "color": "#5187F1",
+          "opacity": 0.18,
+          "label": "",
+          "id": "node-5"
+        },
+        {
+          "type": "area",
+          "shape": "circle",
+          "x": 1070.1,
+          "y": 386.1,
+          "width": 183.80000000000018,
+          "height": 183.79999999999995,
+          "color": "#5187F1",
+          "opacity": 0.18,
+          "label": "",
+          "id": "node-6"
+        },
+        {
+          "type": "area",
+          "shape": "circle",
+          "x": 870.1,
+          "y": 570.1,
+          "width": 183.80000000000007,
+          "height": 183.79999999999995,
+          "color": "#5187F1",
+          "opacity": 0.18,
+          "label": "",
+          "id": "node-7"
+        },
+        {
+          "x": 898,
+          "y": 200,
+          "label": "",
+          "labelPosition": "center",
+          "color": "#FF8844",
+          "type": "area",
+          "shape": "triangle",
+          "width": 128,
+          "height": 160,
+          "opacity": 0.25,
+          "rotation": 180,
+          "id": "node-8"
+        },
+        {
+          "x": 962,
+          "y": 275,
+          "role": "tank",
+          "label": "",
+          "size": 26,
+          "labelSize": 14,
+          "labelPosition": "top",
+          "color": "#4FC3F7",
+          "type": "player",
+          "slotRef": {
+            "sectionId": "tank",
+            "position": 0
+          },
+          "id": "node-9"
+        },
+        {
+          "x": 1072,
+          "y": 384,
+          "role": "tank",
+          "label": "",
+          "size": 26,
+          "labelSize": 14,
+          "color": "#4FC3F7",
+          "type": "player",
+          "labelPosition": "right",
+          "slotRef": {
+            "sectionId": "tank",
+            "position": 1
+          },
+          "id": "node-10"
+        },
+        {
+          "x": 1029,
+          "y": 412,
+          "label": "",
+          "size": 19,
+          "color": "#CEEB54",
+          "type": "add",
+          "name": "Force of Nature",
+          "icon": {
+            "ref": "ability_druid_forceofnature",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 188,
+          "id": "node-11"
+        },
+        {
+          "x": 962,
+          "y": 362,
+          "label": "",
+          "size": 60,
+          "labelSize": 16,
+          "type": "boss",
+          "facingAngle": 0,
+          "bossPortrait": "https://cdn.oxm.gg/icons/boss-portrait/fv_hyjal_summit_bandalar.webp",
+          "id": "node-12"
+        },
+        {
+          "x": 1024,
+          "y": 381,
+          "label": "",
+          "size": 19,
+          "color": "#CEEB54",
+          "type": "add",
+          "name": "Force of Nature",
+          "icon": {
+            "ref": "ability_druid_forceofnature",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 188,
+          "id": "node-13"
+        },
+        {
+          "x": 762,
+          "y": 478,
+          "label": "Heaven's Wrath",
+          "size": 28,
+          "color": "#5187F1",
+          "type": "add",
+          "name": "Heaven's Wrath",
+          "icon": {
+            "ref": "ability_vehicle_electrocharge",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 0,
+          "id": "node-14"
+        },
+        {
+          "x": 1162,
+          "y": 478,
+          "label": "Heaven's Wrath",
+          "size": 28,
+          "color": "#5187F1",
+          "type": "add",
+          "name": "Heaven's Wrath",
+          "icon": {
+            "ref": "ability_vehicle_electrocharge",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 0,
+          "id": "node-15"
+        },
+        {
+          "x": 962,
+          "y": 662,
+          "label": "Heaven's Wrath",
+          "size": 28,
+          "color": "#5187F1",
+          "type": "add",
+          "name": "Heaven's Wrath",
+          "icon": {
+            "ref": "ability_vehicle_electrocharge",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 0,
+          "id": "node-16"
+        },
+        {
+          "type": "player",
+          "role": "dps",
+          "color": "#EF5350",
+          "x": 943,
+          "y": 454,
+          "size": 26,
+          "label": "",
+          "labelSize": 14,
+          "labelPosition": "bottom",
+          "id": "node-17"
+        },
+        {
+          "type": "player",
+          "role": "healer",
+          "color": "#81C784",
+          "x": 984,
+          "y": 454,
+          "size": 26,
+          "label": "",
+          "labelSize": 14,
+          "labelPosition": "bottom",
+          "id": "node-18"
+        },
+        {
+          "type": "player",
+          "role": "rdps",
+          "color": "#FF9800",
+          "x": 962,
+          "y": 545,
+          "size": 26,
+          "label": "",
+          "labelSize": 14,
+          "labelPosition": "bottom",
+          "id": "node-19"
+        },
+        {
+          "type": "arrow",
+          "x1": 925,
+          "y1": 530,
+          "x2": 838,
+          "y2": 500,
+          "color": "#00FFFF",
+          "label": "",
+          "headSize": 20,
+          "strokeWidth": 4,
+          "id": "node-20"
+        },
+        {
+          "type": "arrow",
+          "x1": 999,
+          "y1": 530,
+          "x2": 1086,
+          "y2": 500,
+          "color": "#00FFFF",
+          "label": "",
+          "headSize": 20,
+          "strokeWidth": 4,
+          "id": "node-21"
+        },
+        {
+          "type": "arrow",
+          "x1": 962,
+          "y1": 580,
+          "x2": 962,
+          "y2": 622,
+          "color": "#00FFFF",
+          "label": "",
+          "headSize": 20,
+          "strokeWidth": 4,
+          "id": "node-22"
+        },
+        {
+          "x": 280.20000000000005,
+          "y": 137,
+          "label": "Tank 1",
+          "size": 14,
+          "labelSize": 12.8,
+          "type": "linked_group",
+          "displayStyle": "bar",
+          "titleAlign": "left",
+          "orientation": "vertical",
+          "maxLabelChars": 10,
+          "showBackground": false,
+          "showSlotNumbers": false,
+          "sectionId": "healer",
+          "groupIndex": 0,
+          "spacing": 73,
+          "id": "node-23"
+        },
+        {
+          "x": 362.30000000000007,
+          "y": 137,
+          "label": "Tank 2",
+          "size": 14,
+          "labelSize": 12.8,
+          "type": "linked_group",
+          "displayStyle": "bar",
+          "titleAlign": "left",
+          "orientation": "vertical",
+          "maxLabelChars": 10,
+          "showBackground": false,
+          "showSlotNumbers": false,
+          "sectionId": "healer",
+          "groupIndex": 1,
+          "spacing": 73,
+          "id": "node-24"
+        },
+        {
+          "x": 444.40000000000003,
+          "y": 137,
+          "label": "Raid",
+          "size": 14,
+          "labelSize": 12.8,
+          "type": "linked_group",
+          "displayStyle": "bar",
+          "titleAlign": "left",
+          "orientation": "vertical",
+          "maxLabelChars": 10,
+          "showBackground": false,
+          "showSlotNumbers": false,
+          "sectionId": "healer",
+          "groupIndex": 2,
+          "spacing": 73,
+          "id": "node-25"
+        },
+        {
+          "x": 526.5,
+          "y": 137,
+          "label": "Roots",
+          "size": 14,
+          "labelSize": 12.8,
+          "type": "linked_group",
+          "displayStyle": "bar",
+          "titleAlign": "left",
+          "orientation": "vertical",
+          "maxLabelChars": 10,
+          "showBackground": false,
+          "showSlotNumbers": false,
+          "sectionId": "dispel",
+          "groupIndex": 0,
+          "spacing": 73,
+          "id": "node-26"
+        },
+        {
+          "x": 298.30000000000007,
+          "y": 270.55,
+          "label": "",
+          "size": 15.1,
+          "color": "#48EBBE",
+          "type": "add",
+          "name": "Wild Slash",
+          "icon": {
+            "ref": "inv_sword_1h_nature_d_01",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 0,
+          "id": "node-27"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 267.43,
+          "text": "Wild Slash",
+          "color": "#FFFFFF",
+          "fontSize": 15.8,
+          "id": "node-28"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 281.73,
+          "text": "Frontal cone: face him away from the raid",
+          "color": "#FF5555",
+          "fontSize": 12.1,
+          "id": "node-29"
+        },
+        {
+          "x": 298.30000000000007,
+          "y": 326.25,
+          "label": "",
+          "size": 15.1,
+          "color": "#EBC381",
+          "type": "add",
+          "name": "Force of Nature",
+          "icon": {
+            "ref": "spell_nature_naturesblessing",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 0,
+          "id": "node-30"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 309.53000000000003,
+          "text": "Force of Nature",
+          "color": "#FFFFFF",
+          "fontSize": 15.8,
+          "id": "node-31"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 323.83000000000004,
+          "text": "8 Treants at 0:20 and 1:20",
+          "color": "#FFD21F",
+          "fontSize": 12.1,
+          "id": "node-32"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 337.43000000000006,
+          "text": "Off-tank stacks them under the boss",
+          "color": "#00FF00",
+          "fontSize": 12.1,
+          "id": "node-33"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 351.03000000000003,
+          "text": "Healers stay in melee: easy pickup",
+          "color": "#00FF00",
+          "fontSize": 12.1,
+          "id": "node-34"
+        },
+        {
+          "x": 298.30000000000007,
+          "y": 388.75000000000006,
+          "label": "",
+          "size": 15.1,
+          "color": "#EBC275",
+          "type": "add",
+          "name": "Entangling Roots",
+          "icon": {
+            "ref": "spell_nature_stranglevines",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 0,
+          "id": "node-35"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 378.83000000000004,
+          "text": "Entangling Roots",
+          "color": "#FFFFFF",
+          "fontSize": 15.8,
+          "id": "node-36"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 393.13000000000005,
+          "text": "5 players rooted, Heaven's Wrath follows",
+          "color": "#FF5555",
+          "fontSize": 12.1,
+          "id": "node-37"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 406.7300000000001,
+          "text": "Magic dispel at once",
+          "color": "#00FF00",
+          "fontSize": 12.1,
+          "id": "node-38"
+        },
+        {
+          "x": 298.30000000000007,
+          "y": 444.45000000000005,
+          "label": "",
+          "size": 15.1,
+          "color": "#5187F1",
+          "type": "add",
+          "name": "Heaven's Wrath",
+          "icon": {
+            "ref": "ability_vehicle_electrocharge",
+            "kind": "spell"
+          },
+          "hideFacing": true,
+          "facingAngle": 0,
+          "id": "node-39"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 434.53000000000003,
+          "text": "Heaven's Wrath",
+          "color": "#FFFFFF",
+          "fontSize": 15.8,
+          "id": "node-40"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 448.83000000000004,
+          "text": "3 players explode after 6 sec, 10 yd",
+          "color": "#FF5555",
+          "fontSize": 12.1,
+          "id": "node-41"
+        },
+        {
+          "type": "text",
+          "x": 322.4000000000001,
+          "y": 462.43000000000006,
+          "text": "One left, one right, one to the back",
+          "color": "#00FF00",
+          "fontSize": 12.1,
+          "id": "node-42"
+        }
+      ]
+    }
+  ]
+}

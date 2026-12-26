@@ -1,0 +1,5 @@
+"Character","Class","Group","Admission","Review state","Publication","Revision","Locked at","Rank","Effective rank","Lane","Item ID","Item","Token target ID","Token target","Claim state","Dispute","Evidence","Note","Strikes"
+"Mira Vale","WARRIOR","","","","LOCKED","","1970-01-01T00:00:00.000Z",1,2,"MS",18832,"",17103,"An item, ""rare""","WANTED","officer-only","","private, ""quoted""
+second line",1
+"Mira Vale","WARRIOR","","","","LOCKED","","1970-01-01T00:00:00.000Z","","","","","","","","","","","",1
+"Kato Dawn","WARRIOR","","","","NONE","","1970-01-01T00:00:00.000Z",2,"","OS",18832,"","","","RECEIVED","","","",""

@@ -1,0 +1,19 @@
+/* Also used by the standalone import page, which has no studio tokens. */
+#codes{border:1px solid var(--line,#3b352f);border-radius:10px;background:var(--panel,#201d1a);color:var(--pearl,#f1eeea);width:min(670px,96vw);padding:0;margin:auto;box-shadow:0 24px 80px rgb(0 0 0/.7)}
+#codes::backdrop{background:rgb(11 10 9/.72)}
+#codebook{padding:22px 24px;font:15px/1.5 Body,"Segoe UI",sans-serif}
+#codebook .cbrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#codebook h2{flex:1;font-size:17px;font-weight:400;margin:0}
+#codebook h3{margin:18px 0 4px;font-size:13px;font-weight:400;color:var(--dim,#aca399)}
+#codebook label{display:grid;flex:1;gap:6px;color:var(--dim,#aca399);font-size:13px;height:auto;margin-top:14px}
+#codebook :is(select,button){height:34px;border:1px solid transparent;border-radius:6px;background:var(--raised,#2b2723);color:var(--pearl,#f1eeea);cursor:pointer;padding:0 13px;font:inherit;font-size:14px}
+#codebook :is(select,button):hover:not(:disabled){background:var(--hover,#37322c)}
+#codebook select{width:100%;min-width:225px}
+#codebook select:disabled{opacity:.6;cursor:default}
+#codebook :is(#cbfill,#cbcopy:last-child){background:var(--primary,#d98a3d);color:var(--ink,#1a1109)}
+#codebook :is(#cbfill,#cbcopy:last-child):hover{background:var(--focus,#f0b87a)}
+#codebook textarea{display:block;color:var(--quiet,#bbb3aa);background:var(--plate,#0b0a09);border:1px solid var(--line,#3b352f);border-radius:6px;width:100%;padding:12px;word-break:break-all;resize:vertical;font:12.5px/1.55 Data,monospace;height:135px;margin:12px 0;box-sizing:border-box}
+#codebook :is(button,select,textarea):focus-visible{outline:2px solid var(--focus,#f0b87a);outline-offset:1px}
+#codebook #cbresult{flex:1;font-size:13px;color:var(--mint,#78dfba)}
+#codebook p{font-size:14px;color:var(--pearl,#f1eeea);margin:12px 0 8px;line-height:1.5}
+#codebook small{color:var(--dim,#aca399);display:block;font-size:12.5px;margin-top:16px;border-top:1px solid var(--line,#3b352f);padding-top:12px}
